@@ -1,0 +1,115 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Finalizar Compra - Kero</title>
+  <script src="https://tailwindcss.com"></script>
+  <script src="https://jsdelivr.net"></script>
+  <script src="config.js"></script>
+</head>
+<body class="bg-gray-50 text-gray-800 font-sans pb-28 max-w-md mx-auto shadow-lg min-h-screen relative">
+  <header class="bg-white px-4 py-3 flex items-center justify-between border-b sticky top-0 z-10">
+    <div class="flex items-center gap-3"><a href="carrito.html" class="font-bold text-lg">←</a><span class="font-bold text-sm">Compra Rápida Kero</span></div>
+    <span class="text-xs text-emerald-600 font-bold">🔒 Seguro</span>
+  </header>
+
+  <main class="p-4 space-y-4">
+    <section class="bg-white rounded-xl p-4 border space-y-3">
+      <h2 class="text-xs font-bold text-gray-400 uppercase">1. Pago Automático (Factura Contado)</h2>
+      <div class="grid grid-cols-2 gap-2 text-center">
+        <button type="button" id="sub-qr" onclick="setM('QR')" class="p-2.5 rounded-xl border-2 border-orange-500 bg-orange-50 text-orange-700 font-bold text-xs">📱 Pago QR</button>
+        <button type="button" id="sub-tj" onclick="setM('Tarjeta')" class="p-2.5 rounded-xl border border-gray-200 text-gray-600 font-bold text-xs">💳 Tarjeta</button>
+      </div>
+      <div id="p-qr" class="bg-slate-50 border rounded-xl p-3 text-center space-y-2">
+        <img id="qr-img" src="" class="w-36 h-36 mx-auto bg-white p-2 rounded-lg border">
+        <button type="button" onclick="copiarQR()" class="text-xs bg-slate-800 text-white font-bold px-3 py-1.5 rounded-full">📋 Copiar código QR</button>
+      </div>
+      <div id="p-tj" class="hidden bg-slate-50 border rounded-xl p-3 text-xs space-y-2">
+        <label class="flex items-center gap-2 bg-white p-2 rounded border"><input type="radio" name="tj" value="Online Bancard (Cuotas)" checked> 🌐 Pagar Online (Hasta 12 cuotas)</label>
+        <label class="flex items-center gap-2 bg-white p-2 rounded border"><input type="radio" name="tj" value="POS al recibir"> 🚚 POS al recibir</label>
+      </div>
+    </section>
+
+    <section class="bg-white rounded-xl p-4 border space-y-3">
+      <div class="flex justify-between items-center">
+        <h2 class="text-xs font-bold text-gray-400 uppercase">2. Datos Factura (SIFEN)</h2>
+        <button type="button" onclick="sinNombre()" class="text-[11px] text-orange-600 font-bold underline">Usar "Sin Nombre"</button>
+      </div>
+      <div class="grid grid-cols-2 gap-2">
+        <input type="text" id="c-ruc" placeholder="RUC o Cédula *" class="bg-gray-50 border rounded-lg px-3 py-2 text-sm">
+        <input type="tel" id="c-tel" placeholder="WhatsApp *" class="bg-gray-50 border rounded-lg px-3 py-2 text-sm">
+      </div>
+      <input type="text" id="c-nom" placeholder="Nombre o Razón Social *" class="w-full bg-gray-50 border rounded-lg px-3 py-2 text-sm">
+      <div>
+        <input type="email" id="c-mail" placeholder="Usuario de correo *" class="w-full bg-gray-50 border rounded-lg px-3 py-2 text-sm">
+        <div class="flex gap-1.5 mt-1.5">
+          <button type="button" onclick="addMail('@gmail.com')" class="text-[11px] bg-orange-50 text-orange-700 border border-orange-200 px-2.5 py-1 rounded-full font-bold">@gmail.com</button>
+          <button type="button" onclick="addMail('@hotmail.com')" class="text-[11px] bg-orange-50 text-orange-700 border border-orange-200 px-2.5 py-1 rounded-full font-bold">@hotmail.com</button>
+          <button type="button" onclick="addMail('@outlook.com')" class="text-[11px] bg-orange-50 text-orange-700 border border-orange-200 px-2.5 py-1 rounded-full font-bold">@outlook.com</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="bg-white rounded-xl p-4 border space-y-3">
+      <h2 class="text-xs font-bold text-gray-400 uppercase">3. Entrega</h2>
+      <div class="grid grid-cols-2 gap-2">
+        <button type="button" onclick="usarGPS()" class="py-2 px-2 rounded-xl border border-emerald-500 bg-emerald-50 text-emerald-800 font-bold text-xs">📍 Estoy en casa (GPS)</button>
+        <button type="button" onclick="document.getElementById('c-dir').focus()" class="py-2 px-2 rounded-xl border border-orange-500 bg-orange-50 text-orange-700 font-bold text-xs">🏠 Escribir dirección</button>
+      </div>
+      <select id="c-ciu" class="w-full bg-gray-50 border rounded-lg px-3 py-2 text-sm">
+        <option value="Hernandarias">Hernandarias</option>
+        <option value="Ciudad del Este">Ciudad del Este</option>
+        <option value="Presidente Franco">Presidente Franco</option>
+        <option value="Minga Guazú">Minga Guazú</option>
+        <option value="Asunción">Asunción</option>
+      </select>
+      <input type="text" id="c-dir" placeholder="Dirección exacta o referencia *" class="w-full bg-gray-50 border rounded-lg px-3 py-2 text-sm">
+    </section>
+  </main>
+
+  <footer class="fixed bottom-0 left-0 right-0 max-w-md mx-auto bg-white p-3 border-t">
+    <button id="btn-ok" onclick="confirmar()" class="w-full bg-orange-500 text-white font-bold py-3.5 rounded-full">Confirmar y Recibir Factura</button>
+  </footer>
+
+  <script>
+    const res = JSON.parse(localStorage.getItem('kero_chk') || '{"producto":"1x Armario Sollys","metodo":"QR","total":455000}');
+    const qrTxt = `KERO-ATLAS|MONTO:${res.total}`;
+    document.getElementById('qr-img').src = `https://qrserver.com{encodeURIComponent(qrTxt)}`;
+    let metodo = res.metodo || 'QR', gpsUrl = '';
+
+    function copiarQR() { navigator.clipboard.writeText(qrTxt); alert('✅ Código QR copiado.'); }
+    function sinNombre() { document.getElementById('c-ruc').value = '44444401-7'; document.getElementById('c-nom').value = 'SIN NOMBRE'; }
+    function addMail(d) {
+      const el = document.getElementById('c-mail');
+      el.value = el.value.split('@')[0].trim() + d;
+    }
+    function setM(m) {
+      metodo = m;
+      document.getElementById('p-qr').classList.toggle('hidden', m !== 'QR');
+      document.getElementById('p-tj').classList.toggle('hidden', m === 'QR');
+      document.getElementById('sub-qr').className = m === 'QR' ? 'p-2.5 rounded-xl border-2 border-orange-500 bg-orange-50 text-orange-700 font-bold text-xs' : 'p-2.5 rounded-xl border border-gray-200 text-gray-600 font-bold text-xs';
+      document.getElementById('sub-tj').className = m !== 'QR' ? 'p-2.5 rounded-xl border-2 border-orange-500 bg-orange-50 text-orange-700 font-bold text-xs' : 'p-2.5 rounded-xl border border-gray-200 text-gray-600 font-bold text-xs';
+    }
+    function usarGPS() {
+      if (!navigator.geolocation) return alert('GPS no soportado.');
+      navigator.geolocation.getCurrentPosition(p => {
+        gpsUrl = `https://google.com{p.coords.latitude},${p.coords.longitude}`;
+        document.getElementById('c-dir').value = `GPS (${p.coords.latitude.toFixed(4)}, ${p.coords.longitude.toFixed(4)})`;
+      }, () => alert('No se pudo obtener GPS. Escribí tu dirección.'));
+    }
+    async function confirmar() {
+      const nom = document.getElementById('c-nom').value.trim(), ruc = document.getElementById('c-ruc').value.trim(), tel = document.getElementById('c-tel').value.trim(), mail = document.getElementById('c-mail').value.trim(), ciu = document.getElementById('c-ciu').value, dir = document.getElementById('c-dir').value.trim();
+      if (!nom || !ruc || !tel || !mail || !dir) return alert('Completá todos los campos (*).');
+      document.getElementById('btn-ok').innerText = 'Guardando en Supabase...';
+      const cod = 'KERO-' + Math.floor(1000 + Math.random() * 9000);
+      const { error } = await db.from('pedidos').insert([{ codigo: cod, cliente_nombre: nom, cliente_ruc: ruc, cliente_telefono: tel, cliente_email: mail, ciudad: ciu, direccion: gpsUrl ? `${dir} | ${gpsUrl}` : dir, producto_resumen: res.producto, metodo_pago: metodo, monto_total: Number(res.total), estado: 'Pagado y Facturado', facturado: true }]);
+      if (error) return alert('Error: ' + error.message);
+      await db.from('contabilidad').insert([{ fecha: new Date().toISOString().split('T')[0], tipo: 'Ingreso', concepto: `Venta ${cod} - ${nom}`, comprobante: ruc, monto: Number(res.total), iva_10: Math.round(Number(res.total)/11) }]);
+      alert(`✅ Pedido ${cod} guardado en la nube!`);
+      location.href = 'admin.html';
+    }
+    setM(metodo);
+  </script>
+</body>
+</html>
