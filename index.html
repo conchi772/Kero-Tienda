@@ -68,3 +68,131 @@
   <a id="wa-float" href="#" target="_blank" class="fixed bottom-4 right-4 z-50 bg-green-500 hover:bg-green-600 text-white px-4 py-3 rounded-full shadow-lg flex items-center gap-2 font-bold text-sm transition">
     <span>💬 WhatsApp</span>
   </a>
+    <script>
+    const SB_URL = 'https://' + 'tslstycbdttzlpzmgasy.supabase.co';
+    const SB_KEY = 'sb_publishable_AkVy8tVO8b-WuFrMolInYA_O4mXDryM';
+    const WA_NUM = window.WHATSAPP_KERO || '595981000000';
+    const WA_BASE = 'https://' + 'wa.me/';
+
+    document.getElementById('wa-float').href = WA_BASE + WA_NUM + '?text=' + encodeURIComponent('Hola Kero! Quiero hacer una consulta.');
+
+    let db = null;
+    let todosLosProductos = [];
+    let categoriaActual = 'Todas';
+
+    function formatearGs(valor) {
+      return 'Gs. ' + Number(valor || 0).toLocaleString('es-PY');
+    }
+
+    function actualizarCarrito() {
+      const carrito = JSON.parse(localStorage.getItem('kero_carrito')) || [];
+      const total = carrito.reduce((acc, item) => acc + item.cantidad, 0);
+      document.getElementById('cart-count').textContent = total;
+    }
+
+    function agregarAlCarrito(id) {
+      const p = todosLosProductos.find(item => item.id === id);
+      if (!p) return;
+      let carrito = JSON.parse(localStorage.getItem('kero_carrito')) || [];
+      const idx = carrito.findIndex(item => item.id === id);
+      if (idx > -1) { carrito[idx].cantidad += 1; }
+      else { carrito.push({ id: p.id, nombre: p.nombre, marca: p.marca, precio_contado: p.precio_contado, imagen_url: p.imagen_url, cantidad: 1 }); }
+      localStorage.setItem('kero_carrito', JSON.stringify(carrito));
+      actualizarCarrito();
+
+      const btn = document.getElementById('btn-add-' + id);
+      if (btn) {
+        btn.textContent = '✅ ¡Agregado!';
+        btn.style.backgroundColor = '#16A34A';
+        setTimeout(() => { btn.textContent = '🛒 Agregar al carrito'; btn.style.backgroundColor = ''; }, 1000);
+      }
+    }
+
+    function filtrarCategoria(cat) {
+      categoriaActual = cat;
+      renderCategorias();
+      aplicarFiltros();
+    }
+
+    function renderCategorias() {
+      const cats = ['Todas', ...new Set(todosLosProductos.map(p => p.categoria).filter(Boolean))];
+      document.getElementById('category-filters').innerHTML = cats.map(c => `
+        <button onclick="filtrarCategoria('${c}')" class="px-4 py-1.5 rounded-full text-xs font-bold whitespace-nowrap transition ${c === categoriaActual ? 'bg-kero-blue text-white shadow-sm' : 'bg-white text-gray-700 border border-gray-200'}">
+          ${c}
+        </button>
+      `).join('');
+    }
+
+    function aplicarFiltros() {
+      const txt = document.getElementById('search-input').value.toLowerCase().trim();
+      const filtrados = todosLosProductos.filter(p => {
+        const okCat = categoriaActual === 'Todas' || p.categoria === categoriaActual;
+        const okTxt = !txt || (p.nombre && p.nombre.toLowerCase().includes(txt)) || (p.marca && p.marca.toLowerCase().includes(txt));
+        return okCat && okTxt;
+      });
+      renderProductos(filtrados);
+    }
+
+    function renderProductos(lista) {
+      const grid = document.getElementById('productos-grid');
+      const estado = document.getElementById('estado-carga');
+      if (lista.length === 0) {
+        grid.classList.add('hidden');
+        estado.classList.remove('hidden');
+        estado.textContent = 'No encontramos productos disponibles.';
+        return;
+      }
+      estado.classList.add('hidden');
+      grid.classList.remove('hidden');
+      grid.innerHTML = lista.map(p => {
+        const cuota = p.cuotas_tarjeta ? Math.round(p.precio_contado / p.cuotas_tarjeta) : null;
+        const waLink = WA_BASE + WA_NUM + '?text=' + encodeURIComponent('Hola Kero! Me interesa: ' + p.nombre + ' (' + formatearGs(p.precio_contado) + ')');
+        return `
+          <article class="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden flex flex-col justify-between">
+            <div>
+              <div class="relative aspect-square bg-gray-100">
+                <img src="${p.imagen_url || 'logo.jpg'}" alt="${p.nombre}" class="w-full h-full object-cover" onerror="this.src='logo.jpg'" />
+                ${p.entrega_rapida ? '<span class="absolute top-2 left-2 bg-kero-orange text-white text-[10px] font-extrabold px-2 py-0.5 rounded-md shadow">⚡ Rápido</span>' : ''}
+              </div>
+              <div class="p-3">
+                <span class="text-[10px] uppercase font-bold text-gray-400">${p.marca || 'Kero'}</span>
+                <h2 class="font-bold text-gray-900 text-sm line-clamp-2 mt-0.5">${p.nombre}</h2>
+                <p class="text-kero-blue font-extrabold text-base mt-2">${formatearGs(p.precio_contado)}</p>
+                ${cuota ? `<p class="text-[11px] text-gray-500">o hasta ${p.cuotas_tarjeta}x de ${formatearGs(cuota)}</p>` : ''}
+              </div>
+            </div>
+            <div class="p-3 pt-0 flex flex-col gap-1.5">
+              <button id="btn-add-${p.id}" onclick="agregarAlCarrito(${p.id})" class="w-full bg-kero-orange text-white font-bold text-xs py-2.5 rounded-xl transition">🛒 Agregar al carrito</button>
+              <a href="${waLink}" target="_blank" class="w-full bg-green-50 text-green-700 border border-green-200 font-bold text-xs py-2 rounded-xl text-center">💬 Pedir por WhatsApp</a>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    async function iniciar() {
+      if (!window.supabase) { setTimeout(iniciar, 150); return; }
+      db = window.supabase.createClient(SB_URL, SB_KEY);
+      const estado = document.getElementById('estado-carga');
+      try {
+        const { data, error } = await db.from('productos').select('*').gt('stock', 0).order('id', { ascending: false });
+        if (error) throw error;
+        todosLosProductos = data || [];
+        if (todosLosProductos.length === 0) {
+          estado.textContent = 'Conexión exitosa con Supabase ✅ (Aún no hay productos con stock cargados).';
+          return;
+        }
+        renderCategorias();
+        renderProductos(todosLosProductos);
+      } catch (e) {
+        estado.textContent = '⚠️ Error al conectar con Supabase: ' + e.message;
+      }
+    }
+
+    document.getElementById('search-input').addEventListener('input', aplicarFiltros);
+    actualizarCarrito();
+    iniciar();
+  </script>
+</body>
+</html>
+
