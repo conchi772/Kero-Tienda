@@ -1,92 +1,70 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Kero - Lo querés, lo tenés...</title>
-  <script src="https://tailwindcss.com"></script>
-  <script src="https://jsdelivr.net"></script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kero | Lo querés, lo tenés...</title>
+  <script>
+    // Carga segura de librerías evitando recortes de URL
+    const tw = document.createElement('script');
+    tw.src = 'https://' + 'https://tailwindcss.com';
+    document.head.appendChild(tw);
+
+    const sb = document.createElement('script');
+    sb.src = 'https://' + 'cdn.jsdelivr.net' + '/npm/@supabase/supabase-js@2';
+    document.head.appendChild(sb);
+  </script>
   <script src="config.js"></script>
+  <style>
+    .bg-kero-blue { background-color: #0047AB; }
+    .bg-kero-blue-dark { background-color: #003380; }
+    .text-kero-blue { color: #0047AB; }
+    .bg-kero-orange { background-color: #F97316; }
+    .bg-kero-orange:hover { background-color: #EA580C; }
+  </style>
 </head>
-<body class="bg-gray-50 text-gray-800 font-sans pb-24 max-w-md mx-auto shadow-lg min-h-screen relative">
-  <header class="bg-white px-4 py-3 sticky top-0 z-20 border-b shadow-sm space-y-2">
-    <div class="flex items-center justify-between">
-      <div class="flex items-center gap-2">
-        <span class="bg-orange-500 text-white font-black px-3.5 py-1 rounded-full text-base">Kero</span>
-        <span class="text-[11px] text-gray-400">Lo querés, lo tenés.</span>
-      </div>
-      <a href="carrito.html" class="bg-orange-50 text-orange-600 font-bold text-xs px-3 py-1.5 rounded-full">🛒 Carrito</a>
+<body class="bg-gray-50 text-gray-800 font-sans pb-20">
+
+  <header class="bg-kero-blue text-white sticky top-0 z-40 shadow-md">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
+      <a href="index.html" class="flex items-center gap-2.5">
+        <img src="logo.jpg" alt="Kero Logo" class="h-10 w-10 rounded-lg object-cover bg-white p-0.5 shadow" />
+        <div>
+          <span class="font-extrabold text-xl tracking-tight leading-none block">KERO</span>
+          <span class="text-[11px] text-orange-300 font-medium">Lo querés, lo tenés...</span>
+        </div>
+      </a>
+      <a href="carrito.html" class="relative bg-kero-orange text-white px-3.5 py-2 rounded-xl font-bold text-sm flex items-center gap-2 transition shadow">
+        <span>🛒 Carrito</span>
+        <span id="cart-count" class="bg-white text-kero-blue text-xs font-extrabold px-2 py-0.5 rounded-full">0</span>
+      </a>
     </div>
-    <input type="text" id="buscador" onkeyup="filtrar()" placeholder="¿Qué estás buscando hoy en Kero?" class="w-full bg-gray-100 text-sm rounded-full py-2 px-4 focus:outline-none">
+    <div class="bg-kero-blue-dark px-4 py-2.5">
+      <div class="max-w-6xl mx-auto">
+        <input type="text" id="search-input" placeholder="¿Qué estás buscando hoy? Ej: taladro, auricular..." class="w-full px-4 py-2 rounded-xl text-gray-900 text-sm focus:outline-none" />
+      </div>
+    </div>
   </header>
 
-  <main class="p-4 space-y-4">
-    <div class="bg-gradient-to-r from-orange-500 to-amber-500 rounded-2xl p-5 text-white">
-      <span class="bg-white/20 text-[10px] font-bold px-2 py-0.5 rounded uppercase">Hasta 12 cuotas con tarjeta</span>
-      <h1 class="text-xl font-extrabold mt-1">Lo querés, lo tenés.</h1>
-      <p class="text-xs text-orange-50 mt-1">Pagá al instante con QR o en cuotas con tu tarjeta.</p>
+  <section class="bg-kero-blue text-white px-4 py-4 border-t border-blue-700">
+    <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 text-center sm:text-left">
+      <div>
+        <h1 class="text-lg sm:text-xl font-extrabold">Envíos a todo Paraguay 🇵🇾</h1>
+        <p class="text-xs sm:text-sm text-blue-100">Pagá al contado con QR o hasta en 12 cuotas con tarjeta. Factura electrónica al instante.</p>
+      </div>
+      <span class="bg-kero-orange text-white text-xs font-bold px-3 py-1.5 rounded-full shadow">⚡ Desde Hernandarias</span>
     </div>
+  </section>
 
-    <div class="flex gap-2 overflow-x-auto pb-1">
-      <button onclick="cat('todos')" class="bg-orange-500 text-white text-xs font-bold px-4 py-1.5 rounded-full">Todos</button>
-      <button onclick="cat('hogar')" class="bg-white border text-gray-700 text-xs font-bold px-4 py-1.5 rounded-full">Hogar</button>
-      <button onclick="cat('electro')" class="bg-white border text-gray-700 text-xs font-bold px-4 py-1.5 rounded-full">Electro</button>
-      <button onclick="cat('tech')" class="bg-white border text-gray-700 text-xs font-bold px-4 py-1.5 rounded-full">Tech</button>
-    </div>
+  <nav class="max-w-6xl mx-auto px-4 pt-4">
+    <div id="category-filters" class="flex gap-2 overflow-x-auto pb-2"></div>
+  </nav>
 
-    <div id="grilla" class="grid grid-cols-2 gap-3"></div>
+  <main class="max-w-6xl mx-auto px-4 py-4">
+    <div id="estado-carga" class="text-center py-12 text-gray-500 text-sm">Cargando catálogo de Kero...</div>
+    <div id="productos-grid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-5 hidden"></div>
   </main>
 
-  <a href="https://wa.me" target="_blank" class="fixed bottom-5 left-5 bg-emerald-500 text-white px-4 py-3 rounded-full shadow-lg text-xs font-bold">💬 WhatsApp</a>
-  <button onclick="document.getElementById('chat').classList.toggle('hidden')" class="fixed bottom-5 right-5 bg-gray-900 text-white px-4 py-3 rounded-full shadow-lg text-xs font-bold">🤖 Asistente IA</button>
-
-  <div id="chat" class="hidden fixed bottom-20 right-4 left-4 max-w-sm mx-auto bg-white rounded-2xl shadow-2xl border p-3 space-y-2 z-40">
-    <div class="flex justify-between font-bold text-xs border-b pb-2"><span>🤖 Asistente Kero</span><button onclick="document.getElementById('chat').classList.add('hidden')">✕</button></div>
-    <div id="msgs" class="h-40 overflow-y-auto text-xs space-y-1.5 bg-gray-50 p-2 rounded">
-      <div class="bg-white p-2 rounded border">¡Hola! Consultame sobre precios, envíos o cuotas con tarjeta.</div>
-    </div>
-    <div class="flex gap-1"><input id="cin" type="text" placeholder="Escribí..." class="flex-1 text-xs border rounded-full px-3 py-1.5"><button onclick="enviar()" class="bg-orange-500 text-white text-xs font-bold px-3 rounded-full">Enviar</button></div>
-  </div>
-
-  <script>
-    const base = [
-      { id: 1, marca: 'COBRASA', nombre: 'Armario Multiuso Sollys', categoria: 'hogar', precio_contado: 455000, imagen_url: 'img/armario.jpg' },
-      { id: 2, marca: 'TOKYO', nombre: 'Placa Infrarroja + Olla', categoria: 'electro', precio_contado: 283000, imagen_url: 'img/placa1.jpg' },
-      { id: 3, marca: 'TOKYO', nombre: 'Placa Inducción C/ Olla', categoria: 'electro', precio_contado: 313000, imagen_url: 'img/placa2.jpg' },
-      { id: 4, marca: 'SAMSUNG', nombre: 'Smart TV 50" 4K UHD', categoria: 'tech', precio_contado: 2890000, imagen_url: 'img/tv.jpg' }
-    ];
-    let lista = [];
-    async function iniciar() {
-      const { data } = await db.from('productos').select('*').order('id', { ascending: false });
-      lista = (data && data.length > 0) ? data : base;
-      dibujar(lista);
-    }
-    function dibujar(items) {
-      document.getElementById('grilla').innerHTML = items.map(p => `
-        <div class="bg-white rounded-xl p-3 border shadow-sm flex flex-col justify-between">
-          <div>
-            <div class="h-28 bg-gray-50 rounded-lg mb-2 flex items-center justify-center overflow-hidden">
-              <img src="${p.imagen_url || ''}" onerror="this.src='https://placehold.co{p.marca}'" class="object-cover h-full">
-            </div>
-            <p class="text-[10px] font-bold text-gray-400">${p.marca}</p>
-            <h3 class="text-xs font-semibold text-gray-800 line-clamp-2">${p.nombre}</h3>
-            <p class="text-xs font-extrabold text-orange-600 mt-1">12 × Gs. ${Math.round(p.precio_contado/12).toLocaleString('es-PY')}</p>
-            <p class="text-[11px] text-gray-500">Contado: <b>Gs. ${Number(p.precio_contado).toLocaleString('es-PY')}</b></p>
-          </div>
-          <button onclick='comprar(${JSON.stringify(p)})' class="mt-2 w-full bg-orange-500 text-white text-xs font-bold py-2 rounded-full">Lo quiero</button>
-        </div>`).join('');
-    }
-    function comprar(p) { localStorage.setItem('kero_prod', JSON.stringify(p)); location.href = 'carrito.html'; }
-    function cat(c) { dibujar(c === 'todos' ? lista : lista.filter(x => x.categoria === c)); }
-    function filtrar() { const t = document.getElementById('buscador').value.toLowerCase(); dibujar(lista.filter(x => x.nombre.toLowerCase().includes(t))); }
-    function enviar() {
-      const i = document.getElementById('cin'), m = document.getElementById('msgs');
-      if (!i.value) return;
-      m.innerHTML += `<div class="bg-orange-500 text-white p-1.5 rounded text-right">${i.value}</div>`;
-      i.value = '';
-      setTimeout(() => { m.innerHTML += `<div class="bg-white p-1.5 rounded border">Pagá con QR al instante o en hasta 12 cuotas con tarjeta. ¡Llega mañana!</div>`; }, 300);
-    }
-    iniciar();
-  </script>
-</body>
-</html>
+  <a id="wa-float" href="#" target="_blank" class="fixed bottom-4 right-4 z-50 bg-green-500 hover:bg-green-600 text-white px-4 py-3 rounded-full shadow-lg flex items-center gap-2 font-bold text-sm transition">
+    <span>💬 WhatsApp</span>
+  </a>
