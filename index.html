@@ -3,99 +3,201 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Kero | Lo querés, lo tenés...</title>
+  <title>Kero Paraguay | Lo querés, lo tenés...</title>
   <script src="config.js"></script>
   <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
-    body { background: #F9FAFB; color: #1F2937; padding-bottom: 80px; }
-    header { background: #0047AB; color: #fff; position: sticky; top: 0; z-index: 40; box-shadow: 0 2px 8px rgba(0,0,0,0.15); }
-    .top-bar { max-width: 1100px; margin: 0 auto; padding: 12px 16px; display: flex; align-items: center; justify-content: space-between; }
-    .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: #fff; }
-    .brand img { width: 42px; height: 42px; border-radius: 8px; object-fit: cover; background: #fff; padding: 2px; }
-    .brand-title { font-weight: 800; font-size: 20px; line-height: 1; display: block; }
-    .brand-sub { font-size: 11px; color: #FDBA74; }
-    .btn-cart { background: #F97316; color: #fff; text-decoration: none; padding: 8px 14px; border-radius: 12px; font-weight: 700; font-size: 14px; display: flex; align-items: center; gap: 8px; }
-    .badge-cart { background: #fff; color: #0047AB; font-size: 12px; font-weight: 800; padding: 2px 8px; border-radius: 999px; }
-    .search-wrap { background: #003380; padding: 10px 16px; }
-    .search-wrap input { width: 100%; max-width: 1100px; display: block; margin: 0 auto; padding: 10px 14px; border-radius: 12px; border: none; font-size: 14px; outline: none; }
-    .banner { background: #0047AB; color: #fff; padding: 16px; border-top: 1px solid #1D4ED8; }
-    .banner-inner { max-width: 1100px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
-    .banner h1 { font-size: 18px; font-weight: 800; }
-    .banner p { font-size: 13px; color: #DBEAFE; margin-top: 2px; }
-    .pill-orange { background: #F97316; color: #fff; font-size: 12px; font-weight: 700; padding: 6px 12px; border-radius: 999px; }
-    .container { max-width: 1100px; margin: 0 auto; padding: 16px; }
-    .cats { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 8px; }
-    .cat-btn { padding: 6px 14px; border-radius: 999px; font-size: 12px; font-weight: 700; border: 1px solid #E5E7EB; background: #fff; color: #374151; cursor: pointer; white-space: nowrap; }
-    .cat-btn.active { background: #0047AB; color: #fff; border-color: #0047AB; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(165px, 1fr)); gap: 14px; margin-top: 12px; }
-    .card { background: #fff; border-radius: 16px; border: 1px solid #F3F4F6; overflow: hidden; display: flex; flex-direction: column; justify-content: space-between; box-shadow: 0 1px 3px rgba(0,0,0,0.06); }
-    .card-img { position: relative; aspect-ratio: 1/1; background: #F3F4F6; }
-    .card-img img { width: 100%; height: 100%; object-fit: cover; }
-    .tag-fast { position: absolute; top: 8px; left: 8px; background: #F97316; color: #fff; font-size: 10px; font-weight: 800; padding: 2px 6px; border-radius: 6px; }
-    .card-body { padding: 12px; }
-    .card-brand { font-size: 10px; font-weight: 700; color: #9CA3AF; text-transform: uppercase; }
-    .card-title { font-size: 14px; font-weight: 700; color: #111827; margin-top: 4px; }
-    .card-price { font-size: 17px; font-weight: 800; color: #0047AB; margin-top: 8px; }
-    .card-quota { font-size: 11px; color: #6B7280; }
-    .card-actions { padding: 0 12px 12px; display: flex; flex-direction: column; gap: 6px; }
-    .btn-add { width: 100%; background: #F97316; color: #fff; border: none; padding: 10px; border-radius: 10px; font-weight: 700; font-size: 12px; cursor: pointer; }
-    .btn-wa { width: 100%; background: #F0FDF4; color: #15803D; border: 1px solid #BBF7D0; padding: 8px; border-radius: 10px; font-weight: 700; font-size: 12px; text-align: center; text-decoration: none; }
-    .wa-float { position: fixed; bottom: 16px; right: 16px; background: #22C55E; color: #fff; padding: 12px 18px; border-radius: 999px; font-weight: 700; font-size: 14px; text-decoration: none; box-shadow: 0 4px 12px rgba(0,0,0,0.2); }
-    .status { text-align: center; padding: 40px 16px; color: #6B7280; font-size: 14px; }
-    .hidden { display: none; }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Roboto, system-ui, sans-serif; }
+    body { background: #FFFFFF; color: #0F172A; padding-bottom: 90px; }
+
+    /* Barra superior informativa */
+    .top-bar { background: #F8FAFC; border-bottom: 1px solid #E2E8F0; font-size: 12px; color: #475569; }
+    .top-bar-inner { max-width: 1240px; margin: 0 auto; padding: 7px 16px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
+    .top-group { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
+    .top-bar a { color: #334155; text-decoration: none; font-weight: 600; }
+
+    /* Cabecera blanca */
+    header { background: #FFFFFF; position: sticky; top: 0; z-index: 40; box-shadow: 0 2px 12px rgba(15, 23, 42, 0.06); }
+    .header-main { max-width: 1240px; margin: 0 auto; padding: 12px 16px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+    .brand { display: flex; align-items: center; text-decoration: none; flex-shrink: 0; }
+    .brand img { height: 62px; width: auto; max-width: 200px; object-fit: contain; }
+
+    .search-pill { flex: 1; max-width: 580px; display: flex; align-items: center; background: #F1F5F9; border: 1.5px solid #E2E8F0; border-radius: 999px; padding: 4px 5px 4px 18px; transition: 0.2s; }
+    .search-pill:focus-within { background: #fff; border-color: #F97316; box-shadow: 0 0 0 3px rgba(249, 115, 22, 0.15); }
+    .search-pill input { flex: 1; border: none; background: transparent; font-size: 14px; color: #0F172A; outline: none; padding: 8px 0; }
+    .search-pill button { width: 38px; height: 38px; border-radius: 50%; background: #F97316; color: #fff; border: none; font-size: 15px; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+
+    .header-actions { display: flex; align-items: center; gap: 16px; }
+    .link-admin { color: #1E293B; text-decoration: none; font-size: 13px; font-weight: 700; display: flex; align-items: center; gap: 6px; white-space: nowrap; }
+    .btn-cart { background: #F97316; color: #fff; text-decoration: none; padding: 10px 18px; border-radius: 10px; font-weight: 800; font-size: 13px; display: flex; align-items: center; gap: 7px; box-shadow: 0 3px 10px rgba(249, 115, 22, 0.35); white-space: nowrap; }
+
+    /* Franja Naranja de Categorías */
+    .nav-orange { background: #F97316; color: #fff; }
+    .nav-orange-inner { max-width: 1240px; margin: 0 auto; padding: 0 16px; display: flex; align-items: center; gap: 4px; overflow-x: auto; }
+    .nav-orange-btn { background: transparent; border: none; color: #fff; font-size: 13px; font-weight: 700; padding: 11px 14px; cursor: pointer; white-space: nowrap; transition: 0.15s; }
+    .nav-orange-btn:hover, .nav-orange-btn.active { background: #EA580C; }
+
+    /* Banner Hero Azul Rey */
+    .hero { background: linear-gradient(110deg, #003380 0%, #0047AB 55%, #1D4ED8 100%); color: #fff; padding: 38px 16px; overflow: hidden; }
+    .hero-inner { max-width: 1240px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 28px; flex-wrap: wrap; }
+    .hero-left { flex: 1; min-width: 290px; max-width: 630px; }
+    .hero-kicker { font-size: 12px; font-weight: 800; color: #93C5FD; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 10px; display: block; }
+    .hero h1 { font-size: 36px; font-weight: 900; line-height: 1.15; letter-spacing: -0.5px; }
+    .hero-pills { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+    .h-pill { background: rgba(255,255,255,0.14); border: 1px solid rgba(255,255,255,0.25); padding: 6px 12px; border-radius: 8px; font-size: 12px; font-weight: 600; color: #F8FAFC; }
+    .hero-ctas { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 22px; }
+    .btn-orange { background: #F97316; color: #fff; text-decoration: none; padding: 12px 22px; border-radius: 10px; font-weight: 800; font-size: 14px; box-shadow: 0 4px 12px rgba(249, 115, 22, 0.4); }
+    .btn-white { background: #FFFFFF; color: #0F172A; text-decoration: none; padding: 12px 20px; border-radius: 10px; font-weight: 800; font-size: 14px; }
+
+    .hero-right { flex: 1; min-width: 260px; max-width: 480px; display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    .showcase-box { background: rgba(255,255,255,0.12); backdrop-filter: blur(6px); border: 1px solid rgba(255,255,255,0.22); border-radius: 14px; padding: 14px; display: flex; align-items: center; gap: 10px; }
+    .showcase-box span { font-size: 26px; }
+    .showcase-box strong { display: block; font-size: 13px; color: #fff; }
+    .showcase-box small { font-size: 11px; color: #DBEAFE; }
+
+    /* Sección Ofertas Destacadas */
+    .container { max-width: 1240px; margin: 30px auto; padding: 0 16px; }
+    .sec-title { font-size: 22px; font-weight: 900; color: #0F172A; margin-bottom: 14px; display: flex; align-items: center; gap: 8px; }
+    .filter-pills { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 14px; }
+    .f-pill { padding: 7px 16px; border-radius: 999px; font-size: 13px; font-weight: 700; border: 1px solid #E2E8F0; background: #F8FAFC; color: #475569; cursor: pointer; white-space: nowrap; }
+    .f-pill.active { background: #0047AB; color: #fff; border-color: #0047AB; }
+
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 18px; }
+    .card { background: #fff; border-radius: 14px; border: 1px solid #E2E8F0; overflow: hidden; display: flex; flex-direction: column; justify-content: space-between; box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04); transition: 0.2s; }
+    .card:hover { transform: translateY(-3px); box-shadow: 0 10px 22px rgba(15, 23, 42, 0.09); }
+    .card-img { aspect-ratio: 1/1; background: #fff; padding: 18px; display: flex; align-items: center; justify-content: center; }
+    .card-img img { width: 100%; height: 100%; object-fit: contain; }
+    .card-body { padding: 14px; border-top: 1px solid #F1F5F9; }
+    .card-brand { font-size: 11px; color: #64748B; font-weight: 700; }
+    .card-title { font-size: 14px; font-weight: 700; color: #0F172A; margin-top: 3px; line-height: 1.35; }
+    .card-price { font-size: 20px; font-weight: 900; color: #0F172A; margin-top: 8px; }
+    .card-sub { font-size: 11px; color: #475569; margin-top: 4px; display: flex; align-items: center; gap: 4px; }
+    .tag-fast-inline { color: #EA580C; font-weight: 800; }
+    .card-actions { padding: 0 14px 14px; }
+    .btn-add { width: 100%; background: #F97316; color: #fff; border: none; padding: 11px; border-radius: 8px; font-weight: 800; font-size: 13px; cursor: pointer; }
+    .btn-add:hover { background: #EA580C; }
+    .btn-wa-card { display: block; width: 100%; margin-top: 7px; background: #F0FDF4; color: #15803D; border: 1px solid #BBF7D0; padding: 9px; border-radius: 8px; font-weight: 800; font-size: 12px; text-align: center; text-decoration: none; transition: 0.15s; }
+    .btn-wa-card:hover { background: #DCFCE7; }
+
+    /* Burbuja Flotante WhatsApp */
+    .wa-bubble { position: fixed; bottom: 18px; right: 18px; background: #22C55E; color: #fff; padding: 11px 18px; border-radius: 999px; font-weight: 800; font-size: 13px; text-decoration: none; box-shadow: 0 6px 18px rgba(34, 197, 94, 0.4); z-index: 50; display: flex; align-items: center; gap: 8px; }
+
+    footer { background: #0F172A; color: #CBD5E1; padding: 36px 16px; margin-top: 50px; font-size: 13px; }
+    .footer-inner { max-width: 1240px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 24px; }
+    .footer-inner h3 { color: #fff; font-size: 15px; font-weight: 800; margin-bottom: 10px; }
+    .footer-inner a { color: #FDBA74; text-decoration: none; font-weight: 700; }
+    @media (max-width: 768px) { .header-main { flex-wrap: wrap; } .search-pill { order: 3; max-width: 100%; width: 100%; } .hero h1 { font-size: 26px; } .link-admin { display: none; } }
   </style>
 </head>
 <body>
+  <!-- Fila 1: Barra superior -->
+  <div class="top-bar">
+    <div class="top-bar-inner">
+      <div class="top-group">
+        <span>📍 Hernandarias, Alto Paraná</span>
+        <span>🚚 Envíos a todo Paraguay</span>
+      </div>
+      <div class="top-group">
+        <span>🧾 Factura Electrónica SIFEN</span>
+        <a id="wa-top" href="#" target="_blank">💬 Compras por WhatsApp: 0991 404 000</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Fila 2: Cabecera Blanca -->
   <header>
-    <div class="top-bar">
+    <div class="header-main">
       <a href="index.html" class="brand">
-        <img src="logo.jpg" alt="Kero Logo" />
-        <div>
-          <span class="brand-title">KERO</span>
-          <span class="brand-sub">Lo querés, lo tenés...</span>
-        </div>
+        <img src="logo.jpg" alt="Kero Paraguay" />
       </a>
-      <a href="carrito.html" class="btn-cart">
-        <span>🛒 Carrito</span>
-        <span id="cart-count" class="badge-cart">0</span>
-      </a>
+
+      <div class="search-pill">
+        <input type="text" id="search-input" placeholder="¿Qué estás buscando hoy? Ej: taladro, celular, televisor..." />
+        <button onclick="aplicarFiltros()" title="Buscar">🔍</button>
+      </div>
+
+      <div class="header-actions">
+        <a href="admin.html" class="link-admin">👤 Panel La Casa</a>
+        <a href="carrito.html" class="btn-cart">
+          <span>🛒 Carrito (<span id="cart-count">0</span>)</span>
+        </a>
+      </div>
     </div>
-    <div class="search-wrap">
-      <input type="text" id="search-input" placeholder="¿Qué estás buscando hoy? Ej: taladro, auricular..." />
-    </div>
+
+    <!-- Fila 3: Barra Naranja de Categorías -->
+    <nav class="nav-orange">
+      <div class="nav-orange-inner" id="orange-cats"></div>
+    </nav>
   </header>
 
-  <section class="banner">
-    <div class="banner-inner">
-      <div>
-        <h1>Envíos a todo Paraguay 🇵🇾</h1>
-        <p>Pagá al contado con QR o hasta en 12 cuotas con tarjeta. Factura electrónica al instante.</p>
+  <!-- Banner Hero Azul Rey -->
+  <section class="hero">
+    <div class="hero-inner">
+      <div class="hero-left">
+        <span class="hero-kicker">LO QUERÉS, LO TENÉS...</span>
+        <h1>Todo para tu hogar y taller con entrega rápida en todo Paraguay</h1>
+        <div class="hero-pills">
+          <span class="h-pill">📱 Pago QR Bancard / SIPAP</span>
+          <span class="h-pill">💳 Hasta 12 Cuotas sin vueltas</span>
+          <span class="h-pill">🧾 Factura Electrónica SIFEN</span>
+        </div>
+        <div class="hero-ctas">
+          <a href="#ofertas" class="btn-orange">🔥 Ver Ofertas</a>
+          <a id="wa-hero" href="#" target="_blank" class="btn-white">💬 Consultar WhatsApp</a>
+        </div>
       </div>
-      <span class="pill-orange">⚡ Desde Hernandarias</span>
+
+      <div class="hero-right">
+        <div class="showcase-box"><span>🛠️</span><div><strong>Herramientas</strong><small>Uso profesional y hogar</small></div></div>
+        <div class="showcase-box"><span>📱</span><div><strong>Celulares y Tech</strong><small>Equipos originales</small></div></div>
+        <div class="showcase-box"><span>🏠</span><div><strong>Hogar y Cocina</strong><small>Confort todos los días</small></div></div>
+        <div class="showcase-box"><span>⚡</span><div><strong>Envío Rápido</strong><small>Desde Hernandarias</small></div></div>
+      </div>
     </div>
   </section>
 
-  <main class="container">
-    <div id="category-filters" class="cats"></div>
-    <div id="estado-carga" class="status">Cargando catálogo de Kero...</div>
-    <div id="productos-grid" class="grid hidden"></div>
+  <!-- Sección Ofertas Destacadas -->
+  <main class="container" id="ofertas">
+    <h2 class="sec-title">🔥 Ofertas Destacadas</h2>
+    <div class="filter-pills" id="pill-cats"></div>
+
+    <div id="estado-carga" style="text-align:center;padding:34px;color:#64748B;background:#F8FAFC;border-radius:14px;border:1px solid #E2E8F0;">Cargando catálogo de Kero...</div>
+    <div id="productos-grid" class="grid"></div>
   </main>
 
-  <a id="wa-float" href="#" target="_blank" class="wa-float">💬 WhatsApp</a>
+  <footer>
+    <div class="footer-inner">
+      <div>
+        <h3>KERO PARAGUAY</h3>
+        <p><em>"Lo querés, lo tenés..."</em></p>
+        <p style="margin-top:6px;">📍 Hernandarias, Alto Paraná — Paraguay</p>
+        <p style="margin-top:4px;">📱 WhatsApp Principal: 0991 404 000</p>
+      </div>
+      <div>
+        <h3>PAGOS Y FACTURACIÓN</h3>
+        <p>• 100% Contado: Pago QR (Bancard / SIPAP)</p>
+        <p>• Tarjetas de Crédito y Débito (hasta 12x)</p>
+        <p>• Facturación Electrónica DNIT / SIFEN</p>
+      </div>
+      <div>
+        <h3>ACCESOS</h3>
+        <p><a href="carrito.html">🛒 Mi Carrito de Compras</a></p>
+        <p style="margin-top:8px;"><a href="admin.html">⚙️ Panel La Casa</a></p>
+      </div>
+    </div>
+  </footer>
+
+  <a id="wa-float" href="#" target="_blank" class="wa-bubble">💬 ¿Te ayudo a elegir?</a>
 
   <script>
-    // Carga de Supabase JS sin usar textos de dominio que el chat pueda recortar
     const uSupa = [104,116,116,112,115,58,47,47,99,100,110,46,106,115,100,101,108,105,118,114,46,110,101,116,47,110,112,109,47,64,115,117,112,97,98,97,115,101,47,115,117,112,97,98,97,115,101,45,106,115,64,50].map(c => String.fromCharCode(c)).join('');
-    const s = document.createElement('script');
-    s.src = uSupa;
-    document.head.appendChild(s);
+    const s = document.createElement('script'); s.src = uSupa; document.head.appendChild(s);
 
-    const SB_URL = [104,116,116,112,115,58,47,47,116,115,108,115,116,121,99,98,100,116,116,122,108,112,122,109,103,97,115,121,46,115,117,112,97,98,97,115,101,46,99,111].map(c => String.fromCharCode(c)).join('');
-    const SB_KEY = 'sb_publishable_AkVy8tVO8b-WuFrMolInYA_O4mXDryM';
-    const WA_NUM = window.WHATSAPP_KERO || '595981000000';
+    const WA_NUM = window.WHATSAPP_KERO || '595991404000';
     const WA_URL = [104,116,116,112,115,58,47,47,119,97,46,109,101,47].map(c => String.fromCharCode(c)).join('');
-
-    document.getElementById('wa-float').href = WA_URL + WA_NUM + '?text=' + encodeURIComponent('Hola Kero! Quiero hacer una consulta.');
+    const waDefault = WA_URL + WA_NUM + '?text=' + encodeURIComponent('Hola Kero! Escribo desde la tienda online.');
+    document.getElementById('wa-float').href = waDefault;
+    document.getElementById('wa-hero').href = waDefault;
+    document.getElementById('wa-top').href = waDefault;
 
     let db = null, todos = [], catActual = 'Todas';
     const gs = v => 'Gs. ' + Number(v || 0).toLocaleString('es-PY');
@@ -106,8 +208,7 @@
     }
 
     function agregarAlCarrito(id) {
-      const p = todos.find(x => x.id === id);
-      if (!p) return;
+      const p = todos.find(x => x.id === id); if (!p) return;
       let c = JSON.parse(localStorage.getItem('kero_carrito')) || [];
       const i = c.findIndex(x => x.id === id);
       if (i > -1) c[i].cantidad++; else c.push({ id: p.id, nombre: p.nombre, marca: p.marca, precio_contado: p.precio_contado, imagen_url: p.imagen_url, cantidad: 1 });
@@ -121,7 +222,8 @@
 
     function renderCats() {
       const cats = ['Todas', ...new Set(todos.map(p => p.categoria).filter(Boolean))];
-      document.getElementById('category-filters').innerHTML = cats.map(c => `<button onclick="filtrarCat('${c}')" class="cat-btn ${c === catActual ? 'active' : ''}">${c}</button>`).join('');
+      document.getElementById('orange-cats').innerHTML = cats.map(c => `<button onclick="filtrarCat('${c}')" class="nav-orange-btn ${c === catActual ? 'active' : ''}">${c === 'Todas' ? '☰ Todas las Categorías' : c}</button>`).join('');
+      document.getElementById('pill-cats').innerHTML = cats.map(c => `<button onclick="filtrarCat('${c}')" class="f-pill ${c === catActual ? 'active' : ''}">${c === 'Todas' ? 'Todas' : c}</button>`).join('');
     }
 
     function aplicarFiltros() {
@@ -130,25 +232,29 @@
     }
 
     function renderProds(lista) {
-      const grid = document.getElementById('productos-grid'), est = document.getElementById('estado-carga');
-      if (!lista.length) { grid.classList.add('hidden'); est.classList.remove('hidden'); est.textContent = 'No encontramos productos disponibles.'; return; }
-      est.classList.add('hidden'); grid.classList.remove('hidden');
+      const grid = document.getElementById('productos-grid');
       grid.innerHTML = lista.map(p => {
         const cuota = p.cuotas_tarjeta ? Math.round(p.precio_contado / p.cuotas_tarjeta) : null;
-        const wa = WA_URL + WA_NUM + '?text=' + encodeURIComponent('Hola Kero! Me interesa: ' + p.nombre + ' (' + gs(p.precio_contado) + ')');
-        return `<article class="card"><div><div class="card-img"><img src="${p.imagen_url || 'logo.jpg'}" alt="${p.nombre}" onerror="this.src='logo.jpg'" />${p.entrega_rapida ? '<span class="tag-fast">⚡ Rápido</span>' : ''}</div><div class="card-body"><span class="card-brand">${p.marca || 'Kero'}</span><h2 class="card-title">${p.nombre}</h2><p class="card-price">${gs(p.precio_contado)}</p>${cuota ? `<p class="card-quota">o hasta ${p.cuotas_tarjeta}x de ${gs(cuota)}</p>` : ''}</div></div><div class="card-actions"><button id="btn-add-${p.id}" onclick="agregarAlCarrito(${p.id})" class="btn-add">🛒 Agregar al carrito</button><a href="${wa}" target="_blank" class="btn-wa">💬 Pedir por WhatsApp</a></div></article>`;
+        const msgWa = encodeURIComponent(`Hola Kero! Quiero pedir este producto:\n• ${p.nombre} (${p.marca || 'Kero'})\n• Precio Contado: ${gs(p.precio_contado)}`);
+        const waLink = WA_URL + WA_NUM + '?text=' + msgWa;
+
+        return `<article class="card"><div><div class="card-img"><img src="${p.imagen_url || 'logo.jpg'}" alt="${p.nombre}" onerror="this.src='logo.jpg'" /></div><div class="card-body"><div class="card-brand">${p.marca || 'Kero'}</div><h3 class="card-title">${p.nombre}</h3><div class="card-price">${gs(p.precio_contado)}</div>${p.entrega_rapida ? '<div class="card-sub"><span class="tag-fast-inline">⚡ Envío Rápido</span></div>' : (cuota ? `<div class="card-sub">💳 ${p.cuotas_tarjeta}x de ${gs(cuota)} c/ tarjeta</div>` : '')}</div></div><div class="card-actions"><button id="btn-add-${p.id}" onclick="agregarAlCarrito(${p.id})" class="btn-add">🛒 Agregar al carrito</button><a href="${waLink}" target="_blank" class="btn-wa-card">💬 Pedir por WhatsApp</a></div></article>`;
       }).join('');
     }
 
     async function iniciar() {
       if (!window.supabase) { setTimeout(iniciar, 150); return; }
-      db = window.supabase.createClient(SB_URL, SB_KEY);
+      db = window.supabase.createClient(window.SUPABASE_URL, window.SUPABASE_KEY);
       const est = document.getElementById('estado-carga');
       try {
         const { data, error } = await db.from('productos').select('*').gt('stock', 0).order('id', { ascending: false });
         if (error) throw error;
         todos = data || [];
-        if (!todos.length) { est.textContent = 'Conexión exitosa con Supabase ✅ (Aún no hay productos con stock cargados).'; return; }
+        if (!todos.length) {
+          est.innerHTML = 'Tu tienda está lista con el diseño elegido. Cargá tus productos desde <a href="admin.html" style="color:#0047AB;font-weight:800;">Panel La Casa</a> para verlos aquí.';
+          return;
+        }
+        est.style.display = 'none';
         renderCats(); renderProds(todos);
       } catch (e) { est.textContent = '⚠️ Error Supabase: ' + e.message; }
     }
