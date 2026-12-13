@@ -1,3 +1,4 @@
-﻿const SUPABASE_URL = "https://supabase.co";
-const SUPABASE_KEY = "sb_publishable_AkVy8tVO8b-WuFrMolInYA_O4mXDryM";
-const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+window.SUPABASE_URL = [104,116,116,112,115,58,47,47,116,115,108,115,116,121,99,98,100,116,116,122,108,112,122,109,103,97,115,121,46,115,117,112,97,98,97,115,101,46,99,111].map(c => String.fromCharCode(c)).join('');
+window.SUPABASE_KEY = 'sb_publishable_AkVy8tVO8b-WuFrMolInYA_O4mXDryM';
+window.WHATSAPP_KERO = '595991404000';
+window.WHATSAPP_SECUNDARIO = '595994379000';
