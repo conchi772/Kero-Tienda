@@ -229,18 +229,18 @@
       const t = document.getElementById('search-input').value.toLowerCase().trim();
       renderProds(todos.filter(p => (catActual === 'Todas' || p.categoria === catActual) && (!t || (p.nombre && p.nombre.toLowerCase().includes(t)) || (p.marca && p.marca.toLowerCase().includes(t)))));
     }
-
-    function renderProds(lista) {
+       function renderProds(lista) {
       const grid = document.getElementById('productos-grid');
       grid.innerHTML = lista.map(p => {
         const cuota = p.cuotas_tarjeta ? Math.round(p.precio_contado / p.cuotas_tarjeta) : null;
-        const msgWa = encodeURIComponent(`Hola Kero! Quiero pedir este producto:\n• ${p.nombre} (${p.marca || 'Kero'})\n• Precio Contado: ${gs(p.precio_contado)}`);
+        const imgPath = p.imagen_url || 'logo.jpg';
+        const imgFullUrl = imgPath.startsWith('http') ? imgPath : (window.location.origin + '/' + imgPath);
+        const msgWa = encodeURIComponent(`Hola Kero! Quiero pedir este producto:\n• *${p.nombre}* (${p.marca || 'Kero'})\n• Precio Contado: *${gs(p.precio_contado)}*\n• Foto: ${imgFullUrl}`);
         const waLink = WA_URL + WA_NUM + '?text=' + msgWa;
 
-        return `<article class="card"><div><div class="card-img"><img src="${p.imagen_url || 'logo.jpg'}" alt="${p.nombre}" onerror="this.src='logo.jpg'" /></div><div class="card-body"><div class="card-brand">${p.marca || 'Kero'}</div><h3 class="card-title">${p.nombre}</h3><div class="card-price">${gs(p.precio_contado)}</div>${p.entrega_rapida ? '<div class="card-sub"><span class="tag-fast-inline">⚡ Envío Rápido</span></div>' : (cuota ? `<div class="card-sub">💳 ${p.cuotas_tarjeta}x de ${gs(cuota)} c/ tarjeta</div>` : '')}</div></div><div class="card-actions"><button id="btn-add-${p.id}" onclick="agregarAlCarrito(${p.id})" class="btn-add">🛒 Agregar al carrito</button><a href="${waLink}" target="_blank" class="btn-wa-card">💬 Pedir por WhatsApp</a></div></article>`;
+        return `<article class="card"><div><div class="card-img"><img src="${imgPath}" alt="${p.nombre}" onerror="this.src='logo.jpg'" /></div><div class="card-body"><div class="card-brand">${p.marca || 'Kero'}</div><h3 class="card-title">${p.nombre}</h3><div class="card-price">${gs(p.precio_contado)}</div>${p.entrega_rapida ? '<div class="card-sub"><span class="tag-fast-inline">⚡ Envío Rápido</span></div>' : (cuota ? `<div class="card-sub">💳 ${p.cuotas_tarjeta}x de ${gs(cuota)} c/ tarjeta</div>` : '')}</div></div><div class="card-actions"><button id="btn-add-${p.id}" onclick="agregarAlCarrito(${p.id})" class="btn-add">🛒 Agregar al carrito</button><a href="${waLink}" target="_blank" class="btn-wa-card">💬 Pedir por WhatsApp</a></div></article>`;
       }).join('');
-    }
-
+    } 
     async function iniciar() {
       if (!window.supabase) { setTimeout(iniciar, 150); return; }
       db = window.supabase.createClient(window.SUPABASE_URL, window.SUPABASE_KEY);
