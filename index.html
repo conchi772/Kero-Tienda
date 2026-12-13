@@ -4,183 +4,153 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Kero | Lo querés, lo tenés...</title>
-  <script>
-    const proto = 'https:' + '//';
-    document.write('<scr' + 'ipt src="' + proto + 'https://tailwindcss.com"></scr' + 'ipt>');
-    document.write('<scr' + 'ipt src="' + proto + 'cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></scr' + 'ipt>');
-  </script>
   <script src="config.js"></script>
   <style>
-    .bg-kero-blue { background-color: #0047AB; }
-    .bg-kero-blue-dark { background-color: #003380; }
-    .text-kero-blue { color: #0047AB; }
-    .bg-kero-orange { background-color: #F97316; }
-    .bg-kero-orange:hover { background-color: #EA580C; }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+    body { background: #F9FAFB; color: #1F2937; padding-bottom: 80px; }
+    header { background: #0047AB; color: #fff; position: sticky; top: 0; z-index: 40; box-shadow: 0 2px 8px rgba(0,0,0,0.15); }
+    .top-bar { max-width: 1100px; margin: 0 auto; padding: 12px 16px; display: flex; align-items: center; justify-content: space-between; }
+    .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: #fff; }
+    .brand img { width: 42px; height: 42px; border-radius: 8px; object-fit: cover; background: #fff; padding: 2px; }
+    .brand-title { font-weight: 800; font-size: 20px; line-height: 1; display: block; }
+    .brand-sub { font-size: 11px; color: #FDBA74; }
+    .btn-cart { background: #F97316; color: #fff; text-decoration: none; padding: 8px 14px; border-radius: 12px; font-weight: 700; font-size: 14px; display: flex; align-items: center; gap: 8px; }
+    .badge-cart { background: #fff; color: #0047AB; font-size: 12px; font-weight: 800; padding: 2px 8px; border-radius: 999px; }
+    .search-wrap { background: #003380; padding: 10px 16px; }
+    .search-wrap input { width: 100%; max-width: 1100px; display: block; margin: 0 auto; padding: 10px 14px; border-radius: 12px; border: none; font-size: 14px; outline: none; }
+    .banner { background: #0047AB; color: #fff; padding: 16px; border-top: 1px solid #1D4ED8; }
+    .banner-inner { max-width: 1100px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
+    .banner h1 { font-size: 18px; font-weight: 800; }
+    .banner p { font-size: 13px; color: #DBEAFE; margin-top: 2px; }
+    .pill-orange { background: #F97316; color: #fff; font-size: 12px; font-weight: 700; padding: 6px 12px; border-radius: 999px; }
+    .container { max-width: 1100px; margin: 0 auto; padding: 16px; }
+    .cats { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 8px; }
+    .cat-btn { padding: 6px 14px; border-radius: 999px; font-size: 12px; font-weight: 700; border: 1px solid #E5E7EB; background: #fff; color: #374151; cursor: pointer; white-space: nowrap; }
+    .cat-btn.active { background: #0047AB; color: #fff; border-color: #0047AB; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(165px, 1fr)); gap: 14px; margin-top: 12px; }
+    .card { background: #fff; border-radius: 16px; border: 1px solid #F3F4F6; overflow: hidden; display: flex; flex-direction: column; justify-content: space-between; box-shadow: 0 1px 3px rgba(0,0,0,0.06); }
+    .card-img { position: relative; aspect-ratio: 1/1; background: #F3F4F6; }
+    .card-img img { width: 100%; height: 100%; object-fit: cover; }
+    .tag-fast { position: absolute; top: 8px; left: 8px; background: #F97316; color: #fff; font-size: 10px; font-weight: 800; padding: 2px 6px; border-radius: 6px; }
+    .card-body { padding: 12px; }
+    .card-brand { font-size: 10px; font-weight: 700; color: #9CA3AF; text-transform: uppercase; }
+    .card-title { font-size: 14px; font-weight: 700; color: #111827; margin-top: 4px; }
+    .card-price { font-size: 17px; font-weight: 800; color: #0047AB; margin-top: 8px; }
+    .card-quota { font-size: 11px; color: #6B7280; }
+    .card-actions { padding: 0 12px 12px; display: flex; flex-direction: column; gap: 6px; }
+    .btn-add { width: 100%; background: #F97316; color: #fff; border: none; padding: 10px; border-radius: 10px; font-weight: 700; font-size: 12px; cursor: pointer; }
+    .btn-wa { width: 100%; background: #F0FDF4; color: #15803D; border: 1px solid #BBF7D0; padding: 8px; border-radius: 10px; font-weight: 700; font-size: 12px; text-align: center; text-decoration: none; }
+    .wa-float { position: fixed; bottom: 16px; right: 16px; background: #22C55E; color: #fff; padding: 12px 18px; border-radius: 999px; font-weight: 700; font-size: 14px; text-decoration: none; box-shadow: 0 4px 12px rgba(0,0,0,0.2); }
+    .status { text-align: center; padding: 40px 16px; color: #6B7280; font-size: 14px; }
+    .hidden { display: none; }
   </style>
 </head>
-<body class="bg-gray-50 text-gray-800 font-sans pb-20">
-  <header class="bg-kero-blue text-white sticky top-0 z-40 shadow-md">
-    <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
-      <a href="index.html" class="flex items-center gap-2.5">
-        <img src="logo.jpg" alt="Kero Logo" class="h-10 w-10 rounded-lg object-cover bg-white p-0.5 shadow" />
+<body>
+  <header>
+    <div class="top-bar">
+      <a href="index.html" class="brand">
+        <img src="logo.jpg" alt="Kero Logo" />
         <div>
-          <span class="font-extrabold text-xl tracking-tight leading-none block">KERO</span>
-          <span class="text-[11px] text-orange-300 font-medium">Lo querés, lo tenés...</span>
+          <span class="brand-title">KERO</span>
+          <span class="brand-sub">Lo querés, lo tenés...</span>
         </div>
       </a>
-      <a href="carrito.html" class="relative bg-kero-orange text-white px-3.5 py-2 rounded-xl font-bold text-sm flex items-center gap-2 transition shadow">
+      <a href="carrito.html" class="btn-cart">
         <span>🛒 Carrito</span>
-        <span id="cart-count" class="bg-white text-kero-blue text-xs font-extrabold px-2 py-0.5 rounded-full">0</span>
+        <span id="cart-count" class="badge-cart">0</span>
       </a>
     </div>
-    <div class="bg-kero-blue-dark px-4 py-2.5">
-      <div class="max-w-6xl mx-auto">
-        <input type="text" id="search-input" placeholder="¿Qué estás buscando hoy? Ej: taladro, auricular..." class="w-full px-4 py-2 rounded-xl text-gray-900 text-sm focus:outline-none" />
-      </div>
+    <div class="search-wrap">
+      <input type="text" id="search-input" placeholder="¿Qué estás buscando hoy? Ej: taladro, auricular..." />
     </div>
   </header>
 
-  <section class="bg-kero-blue text-white px-4 py-4 border-t border-blue-700">
-    <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 text-center sm:text-left">
+  <section class="banner">
+    <div class="banner-inner">
       <div>
-        <h1 class="text-lg sm:text-xl font-extrabold">Envíos a todo Paraguay 🇵🇾</h1>
-        <p class="text-xs sm:text-sm text-blue-100">Pagá al contado con QR o hasta en 12 cuotas con tarjeta. Factura electrónica al instante.</p>
+        <h1>Envíos a todo Paraguay 🇵🇾</h1>
+        <p>Pagá al contado con QR o hasta en 12 cuotas con tarjeta. Factura electrónica al instante.</p>
       </div>
-      <span class="bg-kero-orange text-white text-xs font-bold px-3 py-1.5 rounded-full shadow">⚡ Desde Hernandarias</span>
+      <span class="pill-orange">⚡ Desde Hernandarias</span>
     </div>
   </section>
 
-  <nav class="max-w-6xl mx-auto px-4 pt-4">
-    <div id="category-filters" class="flex gap-2 overflow-x-auto pb-2"></div>
-  </nav>
-
-  <main class="max-w-6xl mx-auto px-4 py-4">
-    <div id="estado-carga" class="text-center py-12 text-gray-500 text-sm">Cargando catálogo de Kero...</div>
-    <div id="productos-grid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-5 hidden"></div>
+  <main class="container">
+    <div id="category-filters" class="cats"></div>
+    <div id="estado-carga" class="status">Cargando catálogo de Kero...</div>
+    <div id="productos-grid" class="grid hidden"></div>
   </main>
 
-  <a id="wa-float" href="#" target="_blank" class="fixed bottom-4 right-4 z-50 bg-green-500 hover:bg-green-600 text-white px-4 py-3 rounded-full shadow-lg flex items-center gap-2 font-bold text-sm transition">
-    <span>💬 WhatsApp</span>
-  </a>
-    <script>
-    const SB_URL = proto + 'tslstycbdttzlpzmgasy.supabase.co';
+  <a id="wa-float" href="#" target="_blank" class="wa-float">💬 WhatsApp</a>
+
+  <script>
+    // Carga de Supabase JS sin usar textos de dominio que el chat pueda recortar
+    const uSupa = [104,116,116,112,115,58,47,47,99,100,110,46,106,115,100,101,108,105,118,114,46,110,101,116,47,110,112,109,47,64,115,117,112,97,98,97,115,101,47,115,117,112,97,98,97,115,101,45,106,115,64,50].map(c => String.fromCharCode(c)).join('');
+    const s = document.createElement('script');
+    s.src = uSupa;
+    document.head.appendChild(s);
+
+    const SB_URL = [104,116,116,112,115,58,47,47,116,115,108,115,116,121,99,98,100,116,116,122,108,112,122,109,103,97,115,121,46,115,117,112,97,98,97,115,101,46,99,111].map(c => String.fromCharCode(c)).join('');
     const SB_KEY = 'sb_publishable_AkVy8tVO8b-WuFrMolInYA_O4mXDryM';
     const WA_NUM = window.WHATSAPP_KERO || '595981000000';
-    const WA_BASE = 'https://' + 'wa.me/';
+    const WA_URL = [104,116,116,112,115,58,47,47,119,97,46,109,101,47].map(c => String.fromCharCode(c)).join('');
 
-    document.getElementById('wa-float').href = WA_BASE + WA_NUM + '?text=' + encodeURIComponent('Hola Kero! Quiero hacer una consulta.');
+    document.getElementById('wa-float').href = WA_URL + WA_NUM + '?text=' + encodeURIComponent('Hola Kero! Quiero hacer una consulta.');
 
-    let db = null;
-    let todosLosProductos = [];
-    let categoriaActual = 'Todas';
-
-    function formatearGs(valor) {
-      return 'Gs. ' + Number(valor || 0).toLocaleString('es-PY');
-    }
+    let db = null, todos = [], catActual = 'Todas';
+    const gs = v => 'Gs. ' + Number(v || 0).toLocaleString('es-PY');
 
     function actualizarCarrito() {
-      const carrito = JSON.parse(localStorage.getItem('kero_carrito')) || [];
-      const total = carrito.reduce((acc, item) => acc + item.cantidad, 0);
-      document.getElementById('cart-count').textContent = total;
+      const c = JSON.parse(localStorage.getItem('kero_carrito')) || [];
+      document.getElementById('cart-count').textContent = c.reduce((a, i) => a + i.cantidad, 0);
     }
 
     function agregarAlCarrito(id) {
-      const p = todosLosProductos.find(item => item.id === id);
+      const p = todos.find(x => x.id === id);
       if (!p) return;
-      let carrito = JSON.parse(localStorage.getItem('kero_carrito')) || [];
-      const idx = carrito.findIndex(item => item.id === id);
-      if (idx > -1) { carrito[idx].cantidad += 1; }
-      else { carrito.push({ id: p.id, nombre: p.nombre, marca: p.marca, precio_contado: p.precio_contado, imagen_url: p.imagen_url, cantidad: 1 }); }
-      localStorage.setItem('kero_carrito', JSON.stringify(carrito));
+      let c = JSON.parse(localStorage.getItem('kero_carrito')) || [];
+      const i = c.findIndex(x => x.id === id);
+      if (i > -1) c[i].cantidad++; else c.push({ id: p.id, nombre: p.nombre, marca: p.marca, precio_contado: p.precio_contado, imagen_url: p.imagen_url, cantidad: 1 });
+      localStorage.setItem('kero_carrito', JSON.stringify(c));
       actualizarCarrito();
-
-      const btn = document.getElementById('btn-add-' + id);
-      if (btn) {
-        btn.textContent = '✅ ¡Agregado!';
-        btn.style.backgroundColor = '#16A34A';
-        setTimeout(() => { btn.textContent = '🛒 Agregar al carrito'; btn.style.backgroundColor = ''; }, 1000);
-      }
+      const b = document.getElementById('btn-add-' + id);
+      if (b) { b.textContent = '✅ ¡Agregado!'; b.style.background = '#16A34A'; setTimeout(() => { b.textContent = '🛒 Agregar al carrito'; b.style.background = ''; }, 1000); }
     }
 
-    function filtrarCategoria(cat) {
-      categoriaActual = cat;
-      renderCategorias();
-      aplicarFiltros();
-    }
+    function filtrarCat(c) { catActual = c; renderCats(); aplicarFiltros(); }
 
-    function renderCategorias() {
-      const cats = ['Todas', ...new Set(todosLosProductos.map(p => p.categoria).filter(Boolean))];
-      document.getElementById('category-filters').innerHTML = cats.map(c => `
-        <button onclick="filtrarCategoria('${c}')" class="px-4 py-1.5 rounded-full text-xs font-bold whitespace-nowrap transition ${c === categoriaActual ? 'bg-kero-blue text-white shadow-sm' : 'bg-white text-gray-700 border border-gray-200'}">
-          ${c}
-        </button>
-      `).join('');
+    function renderCats() {
+      const cats = ['Todas', ...new Set(todos.map(p => p.categoria).filter(Boolean))];
+      document.getElementById('category-filters').innerHTML = cats.map(c => `<button onclick="filtrarCat('${c}')" class="cat-btn ${c === catActual ? 'active' : ''}">${c}</button>`).join('');
     }
 
     function aplicarFiltros() {
-      const txt = document.getElementById('search-input').value.toLowerCase().trim();
-      const filtrados = todosLosProductos.filter(p => {
-        const okCat = categoriaActual === 'Todas' || p.categoria === categoriaActual;
-        const okTxt = !txt || (p.nombre && p.nombre.toLowerCase().includes(txt)) || (p.marca && p.marca.toLowerCase().includes(txt));
-        return okCat && okTxt;
-      });
-      renderProductos(filtrados);
+      const t = document.getElementById('search-input').value.toLowerCase().trim();
+      renderProds(todos.filter(p => (catActual === 'Todas' || p.categoria === catActual) && (!t || (p.nombre && p.nombre.toLowerCase().includes(t)) || (p.marca && p.marca.toLowerCase().includes(t)))));
     }
 
-    function renderProductos(lista) {
-      const grid = document.getElementById('productos-grid');
-      const estado = document.getElementById('estado-carga');
-      if (lista.length === 0) {
-        grid.classList.add('hidden');
-        estado.classList.remove('hidden');
-        estado.textContent = 'No encontramos productos disponibles.';
-        return;
-      }
-      estado.classList.add('hidden');
-      grid.classList.remove('hidden');
+    function renderProds(lista) {
+      const grid = document.getElementById('productos-grid'), est = document.getElementById('estado-carga');
+      if (!lista.length) { grid.classList.add('hidden'); est.classList.remove('hidden'); est.textContent = 'No encontramos productos disponibles.'; return; }
+      est.classList.add('hidden'); grid.classList.remove('hidden');
       grid.innerHTML = lista.map(p => {
         const cuota = p.cuotas_tarjeta ? Math.round(p.precio_contado / p.cuotas_tarjeta) : null;
-        const waLink = WA_BASE + WA_NUM + '?text=' + encodeURIComponent('Hola Kero! Me interesa: ' + p.nombre + ' (' + formatearGs(p.precio_contado) + ')');
-        return `
-          <article class="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden flex flex-col justify-between">
-            <div>
-              <div class="relative aspect-square bg-gray-100">
-                <img src="${p.imagen_url || 'logo.jpg'}" alt="${p.nombre}" class="w-full h-full object-cover" onerror="this.src='logo.jpg'" />
-                ${p.entrega_rapida ? '<span class="absolute top-2 left-2 bg-kero-orange text-white text-[10px] font-extrabold px-2 py-0.5 rounded-md shadow">⚡ Rápido</span>' : ''}
-              </div>
-              <div class="p-3">
-                <span class="text-[10px] uppercase font-bold text-gray-400">${p.marca || 'Kero'}</span>
-                <h2 class="font-bold text-gray-900 text-sm line-clamp-2 mt-0.5">${p.nombre}</h2>
-                <p class="text-kero-blue font-extrabold text-base mt-2">${formatearGs(p.precio_contado)}</p>
-                ${cuota ? `<p class="text-[11px] text-gray-500">o hasta ${p.cuotas_tarjeta}x de ${formatearGs(cuota)}</p>` : ''}
-              </div>
-            </div>
-            <div class="p-3 pt-0 flex flex-col gap-1.5">
-              <button id="btn-add-${p.id}" onclick="agregarAlCarrito(${p.id})" class="w-full bg-kero-orange text-white font-bold text-xs py-2.5 rounded-xl transition">🛒 Agregar al carrito</button>
-              <a href="${waLink}" target="_blank" class="w-full bg-green-50 text-green-700 border border-green-200 font-bold text-xs py-2 rounded-xl text-center">💬 Pedir por WhatsApp</a>
-            </div>
-          </article>
-        `;
+        const wa = WA_URL + WA_NUM + '?text=' + encodeURIComponent('Hola Kero! Me interesa: ' + p.nombre + ' (' + gs(p.precio_contado) + ')');
+        return `<article class="card"><div><div class="card-img"><img src="${p.imagen_url || 'logo.jpg'}" alt="${p.nombre}" onerror="this.src='logo.jpg'" />${p.entrega_rapida ? '<span class="tag-fast">⚡ Rápido</span>' : ''}</div><div class="card-body"><span class="card-brand">${p.marca || 'Kero'}</span><h2 class="card-title">${p.nombre}</h2><p class="card-price">${gs(p.precio_contado)}</p>${cuota ? `<p class="card-quota">o hasta ${p.cuotas_tarjeta}x de ${gs(cuota)}</p>` : ''}</div></div><div class="card-actions"><button id="btn-add-${p.id}" onclick="agregarAlCarrito(${p.id})" class="btn-add">🛒 Agregar al carrito</button><a href="${wa}" target="_blank" class="btn-wa">💬 Pedir por WhatsApp</a></div></article>`;
       }).join('');
     }
 
     async function iniciar() {
       if (!window.supabase) { setTimeout(iniciar, 150); return; }
       db = window.supabase.createClient(SB_URL, SB_KEY);
-      const estado = document.getElementById('estado-carga');
+      const est = document.getElementById('estado-carga');
       try {
         const { data, error } = await db.from('productos').select('*').gt('stock', 0).order('id', { ascending: false });
         if (error) throw error;
-        todosLosProductos = data || [];
-        if (todosLosProductos.length === 0) {
-          estado.textContent = 'Conexión exitosa con Supabase ✅ (Aún no hay productos con stock cargados).';
-          return;
-        }
-        renderCategorias();
-        renderProductos(todosLosProductos);
-      } catch (e) {
-        estado.textContent = '⚠️ Error al conectar con Supabase: ' + e.message;
-      }
+        todos = data || [];
+        if (!todos.length) { est.textContent = 'Conexión exitosa con Supabase ✅ (Aún no hay productos con stock cargados).'; return; }
+        renderCats(); renderProds(todos);
+      } catch (e) { est.textContent = '⚠️ Error Supabase: ' + e.message; }
     }
 
     document.getElementById('search-input').addEventListener('input', aplicarFiltros);
@@ -189,4 +159,3 @@
   </script>
 </body>
 </html>
-
