@@ -1,138 +1,224 @@
 ﻿<!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Kero • Panel La Casa</title>
-  <script src="https://tailwindcss.com"></script>
-  <script src="https://jsdelivr.net"></script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Panel La Casa | Kero Admin</title>
   <script src="config.js"></script>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+    body { background: #F3F4F6; color: #1F2937; padding-bottom: 50px; }
+    header { background: #0047AB; color: #fff; padding: 12px 16px; box-shadow: 0 3px 10px rgba(0,0,0,0.2); }
+    .top-bar { max-width: 1150px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; }
+    .brand { display: flex; align-items: center; gap: 10px; color: #fff; text-decoration: none; font-weight: 900; font-size: 18px; }
+    .brand img { height: 46px; width: auto; border-radius: 8px; background: #fff; padding: 3px 6px; }
+    .btn-store { background: #F97316; color: #fff; text-decoration: none; padding: 8px 14px; border-radius: 10px; font-weight: 800; font-size: 13px; }
+    .container { max-width: 1150px; margin: 18px auto; padding: 0 16px; }
+    .tabs { display: flex; gap: 8px; overflow-x: auto; margin-bottom: 16px; }
+    .tab-btn { padding: 10px 16px; border-radius: 12px; border: 1px solid #D1D5DB; background: #fff; font-weight: 800; font-size: 13px; cursor: pointer; white-space: nowrap; }
+    .tab-btn.active { background: #0047AB; color: #fff; border-color: #0047AB; }
+    .card { background: #fff; border-radius: 16px; padding: 18px; margin-bottom: 16px; border: 1px solid #E5E7EB; box-shadow: 0 2px 6px rgba(0,0,0,0.04); }
+    h2 { font-size: 18px; font-weight: 900; color: #0047AB; margin-bottom: 12px; }
+    .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; }
+    input, select { width: 100%; padding: 10px 12px; border: 1px solid #D1D5DB; border-radius: 10px; font-size: 13px; }
+    .btn-primary { background: #F97316; color: #fff; border: none; padding: 11px 18px; border-radius: 10px; font-weight: 800; font-size: 13px; cursor: pointer; margin-top: 10px; }
+    .btn-blue { background: #0047AB; color: #fff; border: none; padding: 6px 10px; border-radius: 8px; font-weight: 700; font-size: 12px; cursor: pointer; }
+    .btn-red { background: #FEE2E2; color: #DC2626; border: none; padding: 6px 10px; border-radius: 8px; font-weight: 700; font-size: 12px; cursor: pointer; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 10px; }
+    th, td { padding: 10px 8px; border-bottom: 1px solid #E5E7EB; text-align: left; }
+    th { background: #F9FAFB; font-weight: 800; color: #374151; }
+    .table-wrap { overflow-x: auto; }
+    .badge { padding: 3px 8px; border-radius: 6px; font-size: 11px; font-weight: 800; background: #DBEAFE; color: #1E40AF; }
+    .hidden { display: none; }
+    .login-box { max-width: 400px; margin: 60px auto; background: #fff; padding: 24px; border-radius: 16px; text-align: center; box-shadow: 0 4px 12px rgba(0,0,0,0.08); }
+  </style>
 </head>
-<body class="bg-slate-100 text-slate-800 font-sans min-h-screen pb-12">
-  <header class="bg-slate-900 text-white px-6 py-4 flex justify-between items-center sticky top-0 z-20">
-    <div class="flex items-center gap-3">
-      <span class="bg-orange-500 font-black px-3 py-1 rounded text-sm">KERO • LA CASA</span>
-      <span class="text-xs text-emerald-400 font-bold">● En Vivo con Supabase</span>
-    </div>
-    <div class="flex gap-2 text-xs">
-      <a href="index.html" class="bg-slate-700 px-3 py-2 rounded-lg font-bold">← Tienda</a>
-      <a href="checkout.html" class="bg-orange-500 px-3 py-2 rounded-lg font-bold">+ Probar Compra</a>
+<body>
+  <header>
+    <div class="top-bar">
+      <a href="index.html" class="brand"><img src="logo.jpg" alt="Kero" /> <span>Panel La Casa</span></a>
+      <a href="index.html" class="btn-store">Ver Tienda →</a>
     </div>
   </header>
 
-  <nav class="bg-white border-b px-6 flex gap-6 text-xs font-bold overflow-x-auto">
-    <button onclick="tab('pedidos',this)" class="t-btn py-3.5 border-b-2 border-orange-500 text-orange-600">📦 Pedidos</button>
-    <button onclick="tab('productos',this)" class="t-btn py-3.5 border-b-2 border-transparent text-slate-500">🏷️ Productos</button>
-    <button onclick="tab('tesoreria',this)" class="t-btn py-3.5 border-b-2 border-transparent text-slate-500">🏦 Banco Atlas & Cheques</button>
-    <button onclick="tab('contabilidad',this)" class="t-btn py-3.5 border-b-2 border-transparent text-slate-500">📊 Contabilidad</button>
-  </nav>
+  <div id="login-screen" class="login-box">
+    <h2>🔒 Acceso Panel La Casa</h2>
+    <p style="font-size:13px;color:#6B7280;margin-bottom:14px;">Ingresá la clave de administración (por defecto: <strong>kero2026</strong>)</p>
+    <input type="password" id="admin-pass" placeholder="Clave..." />
+    <button class="btn-primary" style="width:100%;" onclick="verificarAcceso()">Entrar al Panel</button>
+  </div>
 
-  <main class="max-w-5xl mx-auto p-6 space-y-6">
-    <section id="v-pedidos" class="sec bg-white rounded-xl border overflow-hidden">
-      <div class="p-4 border-b font-bold text-sm flex justify-between"><span>Pedidos en la Nube</span><button onclick="loadAll()" class="text-orange-600 text-xs">↻ Actualizar</button></div>
-      <div id="l-ped" class="divide-y text-xs"></div>
-    </section>
+  <main id="admin-panel" class="container hidden">
+    <div class="tabs">
+      <button class="tab-btn active" onclick="verTab('productos', this)">📦 Productos</button>
+      <button class="tab-btn" onclick="verTab('pedidos', this)">🛍️ Pedidos</button>
+      <button class="tab-btn" onclick="verTab('tesoreria', this)">🏦 Tesorería (Atlas)</button>
+      <button class="tab-btn" onclick="verTab('contabilidad', this)">🧾 Contabilidad (IVA 10%)</button>
+    </div>
 
-    <section id="v-productos" class="sec hidden space-y-4">
-      <div class="bg-white p-4 rounded-xl border grid grid-cols-1 md:grid-cols-5 gap-2 text-xs">
-        <input id="p-mar" placeholder="Marca" class="border p-2 rounded">
-        <input id="p-nom" placeholder="Producto" class="border p-2 rounded">
-        <select id="p-cat" class="border p-2 rounded"><option value="hogar">Hogar</option><option value="tech">Tech</option><option value="electro">Electro</option></select>
-        <input id="p-pre" type="number" placeholder="Precio Gs." class="border p-2 rounded">
-        <button onclick="addProd()" class="bg-orange-500 text-white font-bold rounded p-2">+ Publicar</button>
+    <section id="tab-productos">
+      <div class="card">
+        <h2>➕ Agregar Nuevo Producto</h2>
+        <form id="form-prod" class="form-grid">
+          <input type="text" id="p-marca" placeholder="Marca (Ej: Ingco, Xiaomi)" required />
+          <input type="text" id="p-nombre" placeholder="Nombre del producto" required />
+          <input type="text" id="p-cat" placeholder="Categoría (Ej: Herramientas, Hogar)" required />
+          <input type="number" id="p-precio" placeholder="Precio Contado Gs." required />
+          <input type="number" id="p-cuotas" placeholder="Cuotas tarjeta (Ej: 12)" value="12" />
+          <input type="number" id="p-stock" placeholder="Stock disponible" value="10" required />
+          <input type="text" id="p-img" placeholder="URL de imagen (o dejá vacío)" />
+          <select id="p-rapida"><option value="true">⚡ Entrega Rápida: Sí</option><option value="false">Entrega Normal</option></select>
+        </form>
+        <button class="btn-primary" onclick="guardarProducto()">💾 Guardar Producto</button>
       </div>
-      <div id="l-pro" class="bg-white rounded-xl border divide-y text-xs"></div>
+      <div class="card">
+        <h2>Catálogo Activo en Supabase</h2>
+        <div class="table-wrap"><table><thead><tr><th>Producto</th><th>Categoría</th><th>Contado</th><th>Stock</th><th>Acción</th></tr></thead><tbody id="lista-prods"></tbody></table></div>
+      </div>
     </section>
 
-    <section id="v-tesoreria" class="sec hidden space-y-4">
-      <div class="grid md:grid-cols-2 gap-4 text-xs">
-        <div class="bg-white p-4 rounded-xl border space-y-2">
-          <p class="font-bold">🏦 Depósito Banco Atlas</p>
-          <div class="flex gap-2"><input id="d-bol" placeholder="N° Boleta" class="border p-2 rounded w-1/2"><input id="d-mon" type="number" placeholder="Monto Gs." class="border p-2 rounded w-1/2"></div>
-          <button onclick="addDep()" class="w-full bg-blue-600 text-white font-bold py-2 rounded">Guardar Depósito</button>
+    <section id="tab-pedidos" class="hidden">
+      <div class="card">
+        <h2>🛍️ Pedidos Recibidos</h2>
+        <div class="table-wrap"><table><thead><tr><th>Código</th><th>Cliente / RUC</th><th>Pedido</th><th>Total</th><th>Pago / Estado</th><th>Acción</th></tr></thead><tbody id="lista-pedidos"></tbody></table></div>
+      </div>
+    </section>
+
+    <section id="tab-tesoreria" class="hidden">
+      <div class="card">
+        <h2>🏦 Registrar Movimiento (Banco Atlas / Cheques)</h2>
+        <div class="form-grid">
+          <select id="t-cat"><option value="Depósito Banco Atlas">Depósito Banco Atlas</option><option value="Liquidación QR/Tarjeta">Liquidación QR/Tarjeta</option><option value="Control de Cheques">Control de Cheques</option><option value="Pago Proveedor">Pago Proveedor</option></select>
+          <input type="text" id="t-det" placeholder="Detalle / Nro. Boleta o Cheque" />
+          <input type="number" id="t-monto" placeholder="Monto Gs." />
+          <input type="date" id="t-fecha" />
+          <select id="t-est"><option value="Acreditado">Acreditado</option><option value="Pendiente">Pendiente</option></select>
         </div>
-        <div class="bg-white p-4 rounded-xl border space-y-2">
-          <p class="font-bold">📝 Cheque (Recibido / Emitido)</p>
-          <div class="flex gap-2"><select id="q-tip" class="border p-2 rounded"><option value="Cheque Recibido">Recibido</option><option value="Cheque Emitido">Emitido</option></select><input id="q-det" placeholder="Banco #Num - Titular" class="border p-2 rounded flex-1"><input id="q-mon" type="number" placeholder="Gs." class="border p-2 rounded w-24"></div>
-          <button onclick="addChq()" class="w-full bg-slate-800 text-white font-bold py-2 rounded">Guardar Cheque</button>
+        <button class="btn-primary" onclick="guardarTesoreria()">💾 Registrar Movimiento</button>
+      </div>
+      <div class="card">
+        <h2>Historial de Tesorería</h2>
+        <div class="table-wrap"><table><thead><tr><th>Fecha</th><th>Categoría</th><th>Detalle</th><th>Monto</th><th>Estado</th></tr></thead><tbody id="lista-tes"></tbody></table></div>
+      </div>
+    </section>
+
+    <section id="tab-contabilidad" class="hidden">
+      <div class="card">
+        <h2>🧾 Registro Contable (Cálculo automático IVA 10%)</h2>
+        <div class="form-grid">
+          <input type="date" id="c-fecha" />
+          <select id="c-tipo"><option value="Venta Contado">Venta Contado</option><option value="Compra / Gasto">Compra / Gasto</option></select>
+          <input type="text" id="c-conc" placeholder="Concepto" />
+          <input type="text" id="c-comp" placeholder="Nro. Comprobante / Timbrado" />
+          <input type="number" id="c-monto" placeholder="Monto Total IVA incluido Gs." />
         </div>
+        <button class="btn-primary" onclick="guardarContabilidad()">💾 Registrar Asiento</button>
       </div>
-      <div id="l-tes" class="bg-white rounded-xl border divide-y text-xs"></div>
+      <div class="card">
+        <h2>Libro Diario / IVA 10%</h2>
+        <div class="table-wrap"><table><thead><tr><th>Fecha</th><th>Tipo</th><th>Concepto</th><th>Comprobante</th><th>Monto</th><th>IVA 10%</th></tr></thead><tbody id="lista-cont"></tbody></table></div>
+      </div>
     </section>
+  </main>
+  <script>
+    const uSupa = [104,116,116,112,115,58,47,47,99,100,110,46,106,115,100,101,108,105,118,114,46,110,101,116,47,110,112,109,47,64,115,117,112,97,98,97,115,101,47,115,117,112,97,98,97,115,101,45,106,115,64,50].map(c => String.fromCharCode(c)).join('');
+    const s = document.createElement('script'); s.src = uSupa; document.head.appendChild(s);
 
-    <section id="v-contabilidad" class="sec hidden space-y-4">
-      <div class="grid grid-cols-3 gap-4 text-center">
-        <div class="bg-white p-4 rounded-xl border"><p class="text-xs text-slate-400 font-bold">INGRESOS</p><p id="c-ing" class="text-lg font-extrabold text-emerald-600">Gs. 0</p></div>
-        <div class="bg-white p-4 rounded-xl border"><p class="text-xs text-slate-400 font-bold">EGRESOS</p><p id="c-egr" class="text-lg font-extrabold text-red-500">Gs. 0</p></div>
-        <div class="bg-white p-4 rounded-xl border"><p class="text-xs text-slate-400 font-bold">IVA 10% NETO</p><p id="c-iva" class="text-lg font-extrabold text-blue-600">Gs. 0</p></div>
-      </div>
-      <div class="bg-white p-4 rounded-xl border flex gap-2 text-xs">
-        <input id="g-con" placeholder="Gasto / Compra" class="border p-2 rounded flex-1">
-        <input id="g-mon" type="number" placeholder="Monto Gs." class="border p-2 rounded w-32">
-        <button onclick="addGas()" class="bg-red-600 text-white font-bold px-4 rounded">+ Egreso</button>
-      </div>
-      <div id="l-con" class="bg-white rounded-xl border divide-y text-xs"></div>
-    </section>
-  </main>  <script>
-    const hoy = new Date().toISOString().split('T')[0];
-    const gs = n => 'Gs. ' + Math.round(Number(n)).toLocaleString('es-PY');
+    let db = null;
+    const gs = v => 'Gs. ' + Number(v || 0).toLocaleString('es-PY');
 
-    function tab(id, btn) {
-      document.querySelectorAll('.sec').forEach(s => s.classList.add('hidden'));
-      document.getElementById('v-' + id).classList.remove('hidden');
-      document.querySelectorAll('.t-btn').forEach(b => b.className = 't-btn py-3.5 border-b-2 border-transparent text-slate-500');
-      btn.className = 't-btn py-3.5 border-b-2 border-orange-500 text-orange-600';
-      loadAll();
+    function verificarAcceso() {
+      const pass = document.getElementById('admin-pass').value;
+      if (pass === 'kero2026' || sessionStorage.getItem('kero_admin') === '1') {
+        sessionStorage.setItem('kero_admin', '1');
+        document.getElementById('login-screen').classList.add('hidden');
+        document.getElementById('admin-panel').classList.remove('hidden');
+        iniciarDB();
+      } else { alert('Clave incorrecta.'); }
     }
 
-    async function loadAll() {
-      const { data: peds } = await db.from('pedidos').select('*').order('id', { ascending: false });
-      document.getElementById('l-ped').innerHTML = (peds||[]).map(p => `<div class="p-4 flex justify-between items-center"><div><b>${p.codigo}</b> • ${p.cliente_nombre} (RUC: ${p.cliente_ruc})<br><span class="text-slate-500">${p.producto_resumen} — ${gs(p.monto_total)} | ${p.ciudad}: ${p.direccion}</span></div><a target="_blank" href="https://wa.me{encodeURIComponent('🚚 ENTREGA ' + p.codigo + ': ' + p.cliente_nombre + ' - ' + p.direccion)}" class="bg-emerald-600 text-white font-bold px-3 py-1.5 rounded">🚚 Chofer</a></div>`).join('') || '<p class="p-6 text-slate-400 text-center">Sin pedidos aún.</p>';
+    if (sessionStorage.getItem('kero_admin') === '1') verificarAcceso();
 
-      const { data: pros } = await db.from('productos').select('*').order('id', { ascending: false });
-      document.getElementById('l-pro').innerHTML = (pros||[]).map(p => `<div class="p-3 flex justify-between"><span><b>[${p.marca}]</b> ${p.nombre} — ${gs(p.precio_contado)}</span><button onclick="delProd(${p.id})" class="text-red-500 font-bold">Borrar</button></div>`).join('') || '<p class="p-6 text-slate-400 text-center">Cargá productos arriba.</p>';
+    function verTab(nombre, btn) {
+      ['productos','pedidos','tesoreria','contabilidad'].forEach(t => document.getElementById('tab-' + t).classList.add('hidden'));
+      document.getElementById('tab-' + nombre).classList.remove('hidden');
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+    }
+
+    function iniciarDB() {
+      if (!window.supabase) { setTimeout(iniciarDB, 150); return; }
+      db = window.supabase.createClient(window.SUPABASE_URL, window.SUPABASE_KEY);
+      cargarTodo();
+    }
+
+    async function cargarTodo() {
+      const { data: prods } = await db.from('productos').select('*').order('id', { ascending: false });
+      document.getElementById('lista-prods').innerHTML = (prods || []).map(p => `<tr><td><strong>${p.nombre}</strong><br><small>${p.marca || ''}</small></td><td>${p.categoria || ''}</td><td>${gs(p.precio_contado)}</td><td>${p.stock}</td><td><button class="btn-red" onclick="borrarProd(${p.id})">Eliminar</button></td></tr>`).join('');
+
+      const { data: peds } = await db.from('pedidos').select('*').order('id', { ascending: false });
+      document.getElementById('lista-pedidos').innerHTML = (peds || []).map(p => `<tr><td><strong>${p.codigo}</strong></td><td>${p.cliente_nombre}<br><small>RUC: ${p.cliente_ruc} | ${p.cliente_telefono}</small></td><td>${p.producto_resumen}<br><small>${p.ciudad}</small></td><td><strong>${gs(p.monto_total)}</strong></td><td><span class="badge">${p.estado}</span><br><small>${p.metodo_pago}</small></td><td><button class="btn-blue" onclick="marcarPagado(${p.id})">✅ Pagado/Facturado</button></td></tr>`).join('');
 
       const { data: tes } = await db.from('tesoreria').select('*').order('id', { ascending: false });
-      document.getElementById('l-tes').innerHTML = (tes||[]).map(t => `<div class="p-3 flex justify-between"><span><b>${t.categoria}</b> • ${t.detalle} (${t.fecha})</span><b>${gs(t.monto)}</b></div>`).join('') || '<p class="p-6 text-slate-400 text-center">Sin movimientos.</p>';
+      document.getElementById('lista-tes').innerHTML = (tes || []).map(t => `<tr><td>${t.fecha || ''}</td><td>${t.categoria}</td><td>${t.detalle}</td><td><strong>${gs(t.monto)}</strong></td><td><span class="badge">${t.estado}</span></td></tr>`).join('');
 
-      const { data: con } = await db.from('contabilidad').select('*').order('id', { ascending: false });
-      const movs = con || [];
-      const ing = movs.filter(m => m.tipo==='Ingreso').reduce((a,b)=>a+Number(b.monto),0);
-      const egr = movs.filter(m => m.tipo==='Egreso').reduce((a,b)=>a+Number(b.monto),0);
-      const iva = movs.filter(m => m.tipo==='Ingreso').reduce((a,b)=>a+Number(b.iva_10),0) - movs.filter(m => m.tipo==='Egreso').reduce((a,b)=>a+Number(b.iva_10),0);
-      document.getElementById('c-ing').innerText = gs(ing);
-      document.getElementById('c-egr').innerText = gs(egr);
-      document.getElementById('c-iva').innerText = gs(iva);
-      document.getElementById('l-con').innerHTML = movs.map(m => `<div class="p-3 flex justify-between"><span><b>[${m.tipo}]</b> ${m.concepto} (${m.fecha})</span><b>${gs(m.monto)}</b></div>`).join('') || '<p class="p-6 text-slate-400 text-center">Sin registros.</p>';
+      const { data: cont } = await db.from('contabilidad').select('*').order('id', { ascending: false });
+      document.getElementById('lista-cont').innerHTML = (cont || []).map(c => `<tr><td>${c.fecha || ''}</td><td>${c.tipo}</td><td>${c.concepto}</td><td>${c.comprobante}</td><td><strong>${gs(c.monto)}</strong></td><td>${gs(c.iva_10)}</td></tr>`).join('');
     }
 
-    async function addProd() {
-      const marca = document.getElementById('p-mar').value.trim().toUpperCase(), nombre = document.getElementById('p-nom').value.trim(), categoria = document.getElementById('p-cat').value, precio_contado = Number(document.getElementById('p-pre').value);
-      if (!marca || !nombre || !precio_contado) return alert('Completá los datos.');
-      await db.from('productos').insert([{ marca, nombre, categoria, precio_contado }]);
-      document.getElementById('p-mar').value = ''; document.getElementById('p-nom').value = ''; document.getElementById('p-pre').value = '';
-      loadAll();
+    async function guardarProducto() {
+      const item = {
+        marca: document.getElementById('p-marca').value,
+        nombre: document.getElementById('p-nombre').value,
+        categoria: document.getElementById('p-cat').value,
+        precio_contado: Number(document.getElementById('p-precio').value),
+        cuotas_tarjeta: Number(document.getElementById('p-cuotas').value),
+        stock: Number(document.getElementById('p-stock').value),
+        imagen_url: document.getElementById('p-img').value.trim() || 'logo.jpg',
+        entrega_rapida: document.getElementById('p-rapida').value === 'true'
+      };
+      if (!item.nombre || !item.precio_contado) { alert('Completá nombre y precio.'); return; }
+      const { error } = await db.from('productos').insert([item]);
+      if (error) alert(error.message); else { document.getElementById('form-prod').reset(); cargarTodo(); alert('✅ Producto guardado.'); }
     }
-    async function delProd(id) { await db.from('productos').delete().eq('id', id); loadAll(); }
-    async function addDep() {
-      const b = document.getElementById('d-bol').value, m = Number(document.getElementById('d-mon').value);
-      if (!b || !m) return;
-      await db.from('tesoreria').insert([{ categoria: 'Depósito Atlas', detalle: 'Boleta #' + b, monto: m, fecha: hoy }]);
-      document.getElementById('d-bol').value = ''; document.getElementById('d-mon').value = ''; loadAll();
+
+    async function borrarProd(id) {
+      if (!confirm('¿Eliminar este producto?')) return;
+      await db.from('productos').delete().eq('id', id);
+      cargarTodo();
     }
-    async function addChq() {
-      const c = document.getElementById('q-tip').value, d = document.getElementById('q-det').value, m = Number(document.getElementById('q-mon').value);
-      if (!d || !m) return;
-      await db.from('tesoreria').insert([{ categoria: c, detalle: d, monto: m, fecha: hoy }]);
-      document.getElementById('q-det').value = ''; document.getElementById('q-mon').value = ''; loadAll();
+
+    async function marcarPagado(id) {
+      await db.from('pedidos').update({ estado: 'Pagado y Facturado', facturado: true }).eq('id', id);
+      cargarTodo();
     }
-    async function addGas() {
-      const c = document.getElementById('g-con').value, m = Number(document.getElementById('g-mon').value);
-      if (!c || !m) return;
-      await db.from('contabilidad').insert([{ fecha: hoy, tipo: 'Egreso', concepto: c, monto: m, iva_10: Math.round(m/11) }]);
-      document.getElementById('g-con').value = ''; document.getElementById('g-mon').value = ''; loadAll();
+
+    async function guardarTesoreria() {
+      const item = {
+        categoria: document.getElementById('t-cat').value,
+        detalle: document.getElementById('t-det').value,
+        monto: Number(document.getElementById('t-monto').value),
+        fecha: document.getElementById('t-fecha').value || new Date().toISOString().slice(0, 10),
+        estado: document.getElementById('t-est').value
+      };
+      const { error } = await db.from('tesoreria').insert([item]);
+      if (error) alert(error.message); else { cargarTodo(); alert('✅ Movimiento registrado.'); }
     }
-    loadAll();
+
+    async function guardarContabilidad() {
+      const monto = Number(document.getElementById('c-monto').value);
+      const iva_10 = Math.round(monto / 11);
+      const item = {
+        fecha: document.getElementById('c-fecha').value || new Date().toISOString().slice(0, 10),
+        tipo: document.getElementById('c-tipo').value,
+        concepto: document.getElementById('c-conc').value,
+        comprobante: document.getElementById('c-comp').value,
+        monto,
+        iva_10
+      };
+      const { error } = await db.from('contabilidad').insert([item]);
+      if (error) alert(error.message); else { cargarTodo(); alert('✅ Asiento contable registrado.'); }
+    }
   </script>
 </body>
 </html>
