@@ -1,85 +1,132 @@
 ﻿<!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Tu Carrito - Kero</title>
-  <script src="https://tailwindcss.com"></script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mi Carrito | Kero Paraguay</title>
+  <script src="config.js"></script>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+    body { background: #F3F4F6; color: #1F2937; padding-bottom: 40px; }
+    header { background: #FFFFFF; padding: 10px 16px; box-shadow: 0 2px 10px rgba(0,0,0,0.08); }
+    .top-bar { max-width: 900px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; }
+    .brand { display: flex; align-items: center; text-decoration: none; height: 70px; overflow: hidden; }
+    .brand img { height: 110px; width: auto; object-fit: contain; }
+    .btn-back { color: #fff; text-decoration: none; font-weight: 800; font-size: 13px; background: #0047AB; padding: 9px 15px; border-radius: 10px; }
+    .container { max-width: 900px; margin: 22px auto; padding: 0 16px; }
+    h1 { font-size: 22px; font-weight: 900; color: #0047AB; margin-bottom: 16px; }
+    .cart-list { display: flex; flex-direction: column; gap: 12px; }
+    .item { background: #fff; border-radius: 14px; padding: 12px; display: flex; align-items: center; gap: 12px; border: 1px solid #E5E7EB; box-shadow: 0 1px 4px rgba(0,0,0,0.05); }
+    .item img { width: 72px; height: 72px; border-radius: 10px; object-fit: contain; background: #fff; border: 1px solid #F1F5F9; padding: 4px; }
+    .item-info { flex: 1; }
+    .item-title { font-weight: 700; font-size: 15px; color: #111827; }
+    .item-price { font-weight: 800; font-size: 16px; color: #0047AB; margin-top: 4px; }
+    .qty-controls { display: flex; align-items: center; gap: 8px; margin-top: 8px; }
+    .qty-btn { width: 28px; height: 28px; border-radius: 8px; border: 1px solid #D1D5DB; background: #F9FAFB; font-weight: 800; cursor: pointer; }
+    .btn-del { background: #FEE2E2; color: #DC2626; border: none; padding: 7px 10px; border-radius: 8px; font-size: 12px; font-weight: 700; cursor: pointer; }
+    .summary { background: #fff; border-radius: 16px; padding: 18px; margin-top: 20px; border: 1px solid #E5E7EB; box-shadow: 0 2px 8px rgba(0,0,0,0.06); }
+    .summary-row { display: flex; justify-content: space-between; align-items: center; font-size: 18px; font-weight: 900; color: #111827; margin-bottom: 14px; }
+    .summary-total { color: #0047AB; font-size: 22px; }
+    .btn-checkout { display: block; width: 100%; background: #F97316; color: #fff; text-align: center; text-decoration: none; padding: 14px; border-radius: 12px; font-weight: 900; font-size: 16px; margin-bottom: 10px; box-shadow: 0 3px 8px rgba(249,115,22,0.3); }
+    .btn-wa-cart { display: block; width: 100%; background: #22C55E; color: #fff; text-align: center; text-decoration: none; padding: 12px; border-radius: 12px; font-weight: 800; font-size: 14px; }
+    .empty { text-align: center; background: #fff; padding: 40px 20px; border-radius: 16px; border: 1px solid #E5E7EB; }
+    .empty p { color: #6B7280; margin-bottom: 16px; font-size: 15px; }
+    .btn-shop { display: inline-block; background: #0047AB; color: #fff; text-decoration: none; padding: 12px 24px; border-radius: 12px; font-weight: 800; }
+  </style>
 </head>
-<body class="bg-gray-50 text-gray-800 font-sans pb-28 max-w-md mx-auto shadow-lg min-h-screen relative">
-  <header class="bg-white px-4 py-3 flex items-center justify-between border-b sticky top-0 z-10">
-    <div class="flex items-center gap-3">
-      <a href="index.html" class="text-gray-600 font-bold text-lg">←</a>
-      <span class="bg-orange-500 text-white font-black px-3.5 py-1 rounded-full text-sm">Kero</span>
+<body>
+  <header>
+    <div class="top-bar">
+      <a href="index.html" class="brand"><img src="logo.jpg" alt="Kero Logo" /></a>
+      <a href="index.html" class="btn-back">← Seguir comprando</a>
     </div>
-    <span class="font-semibold text-sm">Tu carrito</span>
   </header>
 
-  <main class="p-4 space-y-4">
-    <div class="bg-white rounded-xl p-4 border shadow-sm flex gap-3">
-      <img id="c-img" src="" onerror="this.src='https://placehold.co'" class="w-20 h-20 rounded-lg object-cover bg-gray-100">
-      <div class="flex-1">
-        <p id="c-marca" class="text-[10px] font-bold text-gray-400 uppercase"></p>
-        <h2 id="c-nombre" class="text-sm font-semibold text-gray-800"></h2>
-        <div class="mt-2 flex items-center gap-3">
-          <div class="flex items-center border rounded-full px-2 py-0.5 text-xs">
-            <button onclick="upd(-1)" class="px-1.5 font-bold">-</button>
-            <span id="c-qty" class="px-2 font-bold">1</span>
-            <button onclick="upd(1)" class="px-1.5 font-bold">+</button>
-          </div>
-          <span class="bg-orange-50 text-orange-600 text-[11px] font-bold px-2 py-0.5 rounded">Llega mañana ⚡</span>
-        </div>
-      </div>
-    </div>
-
-    <div class="space-y-2">
-      <p class="text-xs font-bold text-gray-400 uppercase">FORMA DE PAGO</p>
-      <label onclick="setP('QR')" id="l-qr" class="block bg-white rounded-xl p-4 border-2 border-orange-500 cursor-pointer">
-        <div class="flex justify-between items-center">
-          <div><p class="font-bold text-sm">📱 Pago QR Bancard</p><p class="text-xs text-gray-500">Contado inmediato • Factura al instante</p></div>
-          <span id="p-qr" class="font-bold text-orange-600 text-sm"></span>
-        </div>
-      </label>
-      <label onclick="setP('Tarjeta')" id="l-tj" class="block bg-white rounded-xl p-4 border border-gray-200 cursor-pointer">
-        <div class="flex justify-between items-center">
-          <div><p class="font-bold text-sm">💳 Tarjeta Crédito / Débito</p><span class="bg-orange-500 text-white text-[10px] font-bold px-2 py-0.5 rounded">HASTA 12 CUOTAS CON TU BANCO</span></div>
-          <span id="p-tj" class="font-bold text-gray-700 text-sm"></span>
-        </div>
-      </label>
-    </div>
+  <main class="container">
+    <h1>🛒 Tu Carrito de Compras</h1>
+    <div id="cart-container"></div>
   </main>
 
-  <footer class="fixed bottom-0 left-0 right-0 max-w-md mx-auto bg-white p-3 border-t">
-    <button onclick="ir()" class="w-full bg-orange-500 text-white font-bold py-3.5 px-5 rounded-full flex justify-between shadow-md">
-      <span>Continuar compra</span><span id="f-tot"></span>
-    </button>
-  </footer>
-
   <script>
-    const prod = JSON.parse(localStorage.getItem('kero_prod') || '{"marca":"COBRASA","nombre":"Armario Multiuso Sollys","precio_contado":455000,"imagen_url":""}');
-    document.getElementById('c-marca').innerText = prod.marca;
-    document.getElementById('c-nombre').innerText = prod.nombre;
-    document.getElementById('c-img').src = prod.imagen_url || '';
-    let qty = 1, modo = 'QR';
+    const WA_NUM = window.WHATSAPP_KERO || '595991404000';
+    const WA_URL = [104,116,116,112,115,58,47,47,119,97,46,109,101,47].map(c => String.fromCharCode(c)).join('');
+    const gs = v => 'Gs. ' + Number(v || 0).toLocaleString('es-PY');
 
-    function render() {
-      const tot = Number(prod.precio_contado) * qty;
-      document.getElementById('c-qty').innerText = qty;
-      document.getElementById('p-qr').innerText = 'Gs. ' + tot.toLocaleString('es-PY');
-      document.getElementById('p-tj').innerText = '12 × ' + Math.round(tot/12).toLocaleString('es-PY');
-      document.getElementById('f-tot').innerText = 'Gs. ' + tot.toLocaleString('es-PY');
+    function cargarCarrito() {
+      const container = document.getElementById('cart-container');
+      const carrito = JSON.parse(localStorage.getItem('kero_carrito')) || [];
+
+      if (carrito.length === 0) {
+        container.innerHTML = `
+          <div class="empty">
+            <p>Tu carrito está vacío todavía.</p>
+            <a href="index.html" class="btn-shop">Explorar catálogo Kero</a>
+          </div>
+        `;
+        return;
+      }
+
+      let total = 0;
+      let resumenWa = 'Hola Kero! Quiero hacer este pedido:\n\n';
+
+      const itemsHtml = carrito.map((item, idx) => {
+        const subtotal = item.precio_contado * item.cantidad;
+        total += subtotal;
+        const imgPath = item.imagen_url || 'logo.jpg';
+        const imgFullUrl = imgPath.startsWith('http') ? imgPath : (window.location.origin + '/' + imgPath);
+
+        resumenWa += `• *${item.cantidad}x ${item.nombre}* (${gs(subtotal)})\n  Foto: ${imgFullUrl}\n`;
+
+        return `
+          <div class="item">
+            <img src="${imgPath}" alt="${item.nombre}" onerror="this.src='logo.jpg'" />
+            <div class="item-info">
+              <div class="item-title">${item.nombre}</div>
+              <div class="item-price">${gs(subtotal)}</div>
+              <div class="qty-controls">
+                <button class="qty-btn" onclick="cambiarCant(${idx}, -1)">-</button>
+                <strong>${item.cantidad}</strong>
+                <button class="qty-btn" onclick="cambiarCant(${idx}, 1)">+</button>
+              </div>
+            </div>
+            <button class="btn-del" onclick="eliminarItem(${idx})">🗑️ Quitar</button>
+          </div>
+        `;
+      }).join('');
+
+      resumenWa += `\n*Total Contado: ${gs(total)}*`;
+      const waLink = WA_URL + WA_NUM + '?text=' + encodeURIComponent(resumenWa);
+
+      container.innerHTML = `
+        <div class="cart-list">${itemsHtml}</div>
+        <div class="summary">
+          <div class="summary-row">
+            <span>Total a pagar (Contado):</span>
+            <span class="summary-total">${gs(total)}</span>
+          </div>
+          <a href="checkout.html" class="btn-checkout">⚡ Finalizar Compra (10 segundos)</a>
+          <a href="${waLink}" target="_blank" class="btn-wa-cart">💬 Enviar pedido directo por WhatsApp</a>
+        </div>
+      `;
     }
-    function upd(d) { if (qty + d >= 1) { qty += d; render(); } }
-    function setP(m) {
-      modo = m;
-      document.getElementById('l-qr').className = m === 'QR' ? 'block bg-white rounded-xl p-4 border-2 border-orange-500 cursor-pointer' : 'block bg-white rounded-xl p-4 border border-gray-200 cursor-pointer';
-      document.getElementById('l-tj').className = m === 'Tarjeta' ? 'block bg-white rounded-xl p-4 border-2 border-orange-500 cursor-pointer' : 'block bg-white rounded-xl p-4 border border-gray-200 cursor-pointer';
+
+    function cambiarCant(idx, delta) {
+      let carrito = JSON.parse(localStorage.getItem('kero_carrito')) || [];
+      if (!carrito[idx]) return;
+      carrito[idx].cantidad += delta;
+      if (carrito[idx].cantidad <= 0) carrito.splice(idx, 1);
+      localStorage.setItem('kero_carrito', JSON.stringify(carrito));
+      cargarCarrito();
     }
-    function ir() {
-      localStorage.setItem('kero_chk', JSON.stringify({ producto: `${qty}x ${prod.nombre}`, metodo: modo, total: Number(prod.precio_contado) * qty }));
-      location.href = 'checkout.html';
+
+    function eliminarItem(idx) {
+      let carrito = JSON.parse(localStorage.getItem('kero_carrito')) || [];
+      carrito.splice(idx, 1);
+      localStorage.setItem('kero_carrito', JSON.stringify(carrito));
+      cargarCarrito();
     }
-    render();
+
+    cargarCarrito();
   </script>
 </body>
 </html>
