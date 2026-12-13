@@ -5,15 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Kero | Lo querés, lo tenés...</title>
   <script>
-    // Carga segura de librerías evitando recortes de URL
-    const tw = document.createElement('script');
-  tw.src = 'https://cdn.' + 'tailwindcss.com';
-
-    document.head.appendChild(tw);
-
-    const sb = document.createElement('script');
-    sb.src = 'https://' + 'cdn.jsdelivr.net' + '/npm/@supabase/supabase-js@2';
-    document.head.appendChild(sb);
+    const proto = 'https:' + '//';
+    document.write('<scr' + 'ipt src="' + proto + 'https://tailwindcss.com"></scr' + 'ipt>');
+    document.write('<scr' + 'ipt src="' + proto + 'cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></scr' + 'ipt>');
   </script>
   <script src="config.js"></script>
   <style>
@@ -25,7 +19,6 @@
   </style>
 </head>
 <body class="bg-gray-50 text-gray-800 font-sans pb-20">
-
   <header class="bg-kero-blue text-white sticky top-0 z-40 shadow-md">
     <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
       <a href="index.html" class="flex items-center gap-2.5">
@@ -70,7 +63,7 @@
     <span>💬 WhatsApp</span>
   </a>
     <script>
-    const SB_URL = 'https://' + 'tslstycbdttzlpzmgasy.supabase.co';
+    const SB_URL = proto + 'tslstycbdttzlpzmgasy.supabase.co';
     const SB_KEY = 'sb_publishable_AkVy8tVO8b-WuFrMolInYA_O4mXDryM';
     const WA_NUM = window.WHATSAPP_KERO || '595981000000';
     const WA_BASE = 'https://' + 'wa.me/';
