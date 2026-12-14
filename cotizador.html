@@ -12,7 +12,7 @@
     .brand img { height: 38px; width: auto; border-radius: 6px; background: #fff; padding: 2px 5px; }
     .brand h1 { font-size: 16px; font-weight: 800; }
     .topbar a { color: #fff; text-decoration: none; font-size: 13px; background: rgba(255,255,255,0.2); padding: 7px 11px; border-radius: 8px; font-weight: 600; }
-    .container { max-width: 600px; margin: 16px auto; padding: 0 14px; }
+    .container { max-width: 580px; margin: 16px auto; padding: 0 14px; }
     .card { background: #fff; border-radius: 14px; padding: 16px; box-shadow: 0 2px 10px rgba(0,0,0,0.06); margin-bottom: 14px; }
     label { display: block; font-size: 12px; font-weight: 700; color: #374151; margin-bottom: 5px; margin-top: 12px; }
     label:first-child { margin-top: 0; }
@@ -35,55 +35,101 @@
     .btn-del { background: #fee2e2; color: #b91c1c; border: none; border-radius: 8px; padding: 6px 10px; font-weight: 700; cursor: pointer; }
     .interno { font-size: 12px; color: #4b5563; display: flex; justify-content: space-between; background: #f8fafc; padding: 10px; border-radius: 8px; margin-top: 12px; border: 1px solid #e2e8f0; }
 
-    /* HOJA DE PRESUPUESTO VISUAL */
-    .hoja-presupuesto {
-      background: #fff; border: 2px solid #0047AB; border-radius: 12px; overflow: hidden; margin-top: 8px;
-    }
-    .hoja-top {
-      background: #fff; padding: 16px; display: flex; justify-content: space-between; align-items: center; border-bottom: 4px solid #F97316;
-    }
-    .hoja-top img { height: 52px; width: auto; }
+    .hoja-presupuesto { background: #fff; border: 2px solid #0047AB; border-radius: 12px; overflow: hidden; margin-top: 6px; }
+    .hoja-top { background: #fff; padding: 14px 16px; display: flex; justify-content: space-between; align-items: center; border-bottom: 4px solid #F97316; }
+    .hoja-top img { height: 48px; width: auto; }
     .hoja-meta { text-align: right; }
-    .hoja-meta .tag { background: #0047AB; color: #fff; font-weight: 800; font-size: 12px; padding: 4px 10px; border-radius: 6px; display: inline-block; }
-    .hoja-meta p { font-size: 11px; color: #4b5563; margin-top: 4px; }
-    .hoja-cliente { background: #eff6ff; padding: 10px 16px; font-size: 13px; color: #1e3a8a; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 6px; }
+    .hoja-meta .tag { background: #0047AB; color: #fff; font-weight: 800; font-size: 11px; padding: 4px 9px; border-radius: 6px; display: inline-block; }
+    .hoja-meta p { font-size: 11px; color: #4b5563; margin-top: 3px; }
+    .hoja-cliente { background: #eff6ff; padding: 9px 16px; font-size: 12.5px; color: #1e3a8a; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 6px; }
     .hoja-tabla { width: 100%; border-collapse: collapse; font-size: 13px; }
-    .hoja-tabla th { background: #0047AB; color: #fff; text-align: left; padding: 9px 12px; font-size: 12px; }
+    .hoja-tabla th { background: #0047AB; color: #fff; text-align: left; padding: 8px 12px; font-size: 12px; }
     .hoja-tabla th:last-child, .hoja-tabla td:last-child { text-align: right; }
-    .hoja-tabla td { padding: 10px 12px; border-bottom: 1px solid #e5e7eb; }
-    .hoja-total { background: #fff7ed; padding: 14px 16px; display: flex; justify-content: space-between; align-items: center; border-top: 2px solid #F97316; }
-    .hoja-total span { font-size: 13px; font-weight: 800; color: #9a3412; }
-    .hoja-total strong { font-size: 22px; font-weight: 900; color: #0047AB; }
-    .hoja-foot { background: #f9fafb; padding: 10px 16px; font-size: 11px; color: #4b5563; line-height: 1.5; border-top: 1px solid #e5e7eb; }
+    .hoja-tabla td { padding: 9px 12px; border-bottom: 1px solid #e5e7eb; }
+    .hoja-total { background: #fff7ed; padding: 12px 16px; display: flex; justify-content: space-between; align-items: center; border-top: 2px solid #F97316; }
+    .hoja-total span { font-size: 12px; font-weight: 800; color: #9a3412; }
+    .hoja-total strong { font-size: 21px; font-weight: 900; color: #0047AB; }
+    .hoja-foot { background: #f9fafb; padding: 9px 16px; font-size: 11px; color: #4b5563; line-height: 1.45; border-top: 1px solid #e5e7eb; }
 
-    .acciones { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 14px; }
-    .btn { border: none; border-radius: 10px; padding: 13px 8px; font-size: 14px; font-weight: 700; cursor: pointer; text-align: center; }
-    .btn-pdf { background: #0047AB; color: #fff; }
-    .btn-wa { background: #16a34a; color: #fff; }
-    .btn-clear { background: #e5e7eb; color: #374151; width: 100%; margin-top: 10px; padding: 10px; font-size: 13px; }
-
-    @media print {
-      body { background: #fff; padding: 0; }
-      .no-print { display: none !important; }
-      .container { max-width: 100%; margin: 0; padding: 0; }
-      .card { box-shadow: none; padding: 0; }
-      .hoja-presupuesto { border: 2px solid #0047AB; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-    }
+    .btn-main { width: 100%; margin-top: 14px; background: #16a34a; color: #fff; border: none; border-radius: 11px; padding: 14px; font-size: 15px; font-weight: 800; cursor: pointer; box-shadow: 0 3px 10px rgba(22,163,74,0.25); }
+    .acciones-sec { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; }
+    .btn-sec { border: none; border-radius: 10px; padding: 11px 8px; font-size: 13px; font-weight: 700; cursor: pointer; text-align: center; }
+    .btn-blue { background: #0047AB; color: #fff; }
+    .btn-gray { background: #e5e7eb; color: #374151; }
   </style>
 </head>
 <body>
-  <div class="topbar no-print">
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cotizador Pro | Kero Paraguay</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+    body { background: #f3f4f6; color: #1f2937; padding-bottom: 40px; }
+    .topbar { background: #0047AB; color: #fff; padding: 12px 16px; display: flex; justify-content: space-between; align-items: center; }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .brand img { height: 38px; width: auto; border-radius: 6px; background: #fff; padding: 2px 5px; }
+    .brand h1 { font-size: 16px; font-weight: 800; }
+    .topbar a { color: #fff; text-decoration: none; font-size: 13px; background: rgba(255,255,255,0.2); padding: 7px 11px; border-radius: 8px; font-weight: 600; }
+    .container { max-width: 580px; margin: 16px auto; padding: 0 14px; }
+    .card { background: #fff; border-radius: 14px; padding: 16px; box-shadow: 0 2px 10px rgba(0,0,0,0.06); margin-bottom: 14px; }
+    label { display: block; font-size: 12px; font-weight: 700; color: #374151; margin-bottom: 5px; margin-top: 12px; }
+    label:first-child { margin-top: 0; }
+    input[type="text"], input[type="number"] {
+      width: 100%; padding: 11px; border: 1.5px solid #d1d5db; border-radius: 10px; font-size: 15px; outline: none;
+    }
+    input:focus { border-color: #0047AB; }
+    .row-2 { display: grid; grid-template-columns: 80px 1fr; gap: 10px; }
+    .demanda-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 5px; }
+    .demanda-btn { border: 2px solid #d1d5db; background: #fff; border-radius: 10px; padding: 10px 6px; cursor: pointer; text-align: center; }
+    .demanda-btn strong { display: block; font-size: 13px; color: #111827; }
+    .demanda-btn span { font-size: 11px; color: #6b7280; }
+    .demanda-btn.active { border-color: #F97316; background: #fff7ed; }
+    .demanda-btn.active strong { color: #c2410c; }
+    .btn-add { width: 100%; margin-top: 14px; background: #F97316; color: #fff; border: none; border-radius: 10px; padding: 12px; font-size: 15px; font-weight: 800; cursor: pointer; }
+    .item-lista { border: 1px solid #e5e7eb; border-radius: 10px; padding: 10px; margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center; gap: 8px; background: #fafafa; }
+    .item-info { flex: 1; }
+    .item-info strong { font-size: 14px; color: #111827; display: block; }
+    .item-info small { font-size: 12px; color: #6b7280; }
+    .btn-del { background: #fee2e2; color: #b91c1c; border: none; border-radius: 8px; padding: 6px 10px; font-weight: 700; cursor: pointer; }
+    .interno { font-size: 12px; color: #4b5563; display: flex; justify-content: space-between; background: #f8fafc; padding: 10px; border-radius: 8px; margin-top: 12px; border: 1px solid #e2e8f0; }
+    .hoja-presupuesto { background: #fff; border: 2px solid #0047AB; border-radius: 12px; overflow: hidden; margin-top: 6px; }
+    .hoja-top { background: #fff; padding: 14px 16px; display: flex; justify-content: space-between; align-items: center; border-bottom: 4px solid #F97316; }
+    .hoja-top img { height: 48px; width: auto; }
+    .hoja-meta { text-align: right; }
+    .hoja-meta .tag { background: #0047AB; color: #fff; font-weight: 800; font-size: 11px; padding: 4px 9px; border-radius: 6px; display: inline-block; }
+    .hoja-meta p { font-size: 11px; color: #4b5563; margin-top: 3px; }
+    .hoja-cliente { background: #eff6ff; padding: 9px 16px; font-size: 12.5px; color: #1e3a8a; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 6px; }
+    .hoja-tabla { width: 100%; border-collapse: collapse; font-size: 13px; }
+    .hoja-tabla th { background: #0047AB; color: #fff; text-align: left; padding: 8px 12px; font-size: 12px; }
+    .hoja-tabla th:last-child, .hoja-tabla td:last-child { text-align: right; }
+    .hoja-tabla td { padding: 9px 12px; border-bottom: 1px solid #e5e7eb; }
+    .hoja-total { background: #fff7ed; padding: 12px 16px; display: flex; justify-content: space-between; align-items: center; border-top: 2px solid #F97316; }
+    .hoja-total span { font-size: 12px; font-weight: 800; color: #9a3412; }
+    .hoja-total strong { font-size: 21px; font-weight: 900; color: #0047AB; }
+    .hoja-foot { background: #f9fafb; padding: 9px 16px; font-size: 11px; color: #4b5563; line-height: 1.45; border-top: 1px solid #e5e7eb; }
+    .btn-main { width: 100%; margin-top: 14px; background: #16a34a; color: #fff; border: none; border-radius: 11px; padding: 14px; font-size: 15px; font-weight: 800; cursor: pointer; }
+    .acciones-sec { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; }
+    .btn-sec { border: none; border-radius: 10px; padding: 11px 8px; font-size: 13px; font-weight: 700; cursor: pointer; text-align: center; }
+    .btn-blue { background: #0047AB; color: #fff; }
+    .btn-gray { background: #e5e7eb; color: #374151; }
+  </style>
+</head>
+<body>
+  <div class="topbar">
     <div class="brand">
-      <img src="logo.jpg" alt="Kero">
+      <img src="logo.jpg" id="logoImg" alt="Kero">
       <h1>Cotizador Pro</h1>
     </div>
     <a href="admin.html">← Panel La Casa</a>
   </div>
 
   <div class="container">
-    <div class="card no-print">
+    <div class="card">
       <label for="clienteNombre">Nombre del cliente (opcional)</label>
-      <input type="text" id="clienteNombre" placeholder="Ej: Juan Pérez / Constructora..." oninput="actualizarTodo()">
+      <input type="text" id="clienteNombre" placeholder="Ej: Juan Pérez" oninput="actualizarTodo()">
 
       <label for="producto">Producto a agregar</label>
       <input type="text" id="producto" placeholder="Ej: Taladro Percutor Bosch">
@@ -112,7 +158,6 @@
       </div>
 
       <button class="btn-add" onclick="agregarItem()">+ Agregar al presupuesto</button>
-
       <div id="listaItems" style="margin-top:12px;"></div>
 
       <div class="row-2" style="grid-template-columns: 1fr 1fr; margin-top:8px;">
@@ -121,7 +166,7 @@
           <input type="number" id="envio" placeholder="0" inputmode="numeric" oninput="actualizarTodo()">
         </div>
         <div>
-          <label for="telefono">WhatsApp cliente</label>
+          <label for="telefono">WhatsApp cliente (texto)</label>
           <input type="number" id="telefono" placeholder="0981123456" inputmode="numeric">
         </div>
       </div>
@@ -133,7 +178,7 @@
     </div>
 
     <div class="card">
-      <div class="hoja-presupuesto" id="areaImpresion">
+      <div class="hoja-presupuesto">
         <div class="hoja-top">
           <img src="logo.jpg" alt="Kero Tienda Online">
           <div class="hoja-meta">
@@ -148,11 +193,7 @@
         </div>
         <table class="hoja-tabla">
           <thead>
-            <tr>
-              <th>Cant.</th>
-              <th>Descripción</th>
-              <th>Subtotal</th>
-            </tr>
+            <tr><th>Cant.</th><th>Descripción</th><th>Subtotal</th></tr>
           </thead>
           <tbody id="tablaBody">
             <tr><td colspan="3" style="text-align:center; color:#6b7280; padding:18px;">Agregá productos arriba para armar el presupuesto</td></tr>
@@ -169,18 +210,19 @@
         </div>
       </div>
 
-      <div class="acciones no-print">
-        <button class="btn btn-pdf" onclick="guardarPDF()">📄 Guardar / Enviar PDF</button>
-        <button class="btn btn-wa" onclick="enviarWhatsApp()">💬 Enviar texto WA</button>
+      <button class="btn-main" onclick="guardarYCompartir()">📤 Guardar Copia y Enviar a WhatsApp</button>
+      <div class="acciones-sec">
+        <button class="btn-sec btn-blue" onclick="enviarTextoWA()">💬 Solo texto directo</button>
+        <button class="btn-sec btn-gray" onclick="nuevoPresupuesto()">🗑️ Nuevo presupuesto</button>
       </div>
-      <button class="btn btn-clear no-print" onclick="nuevoPresupuesto()">🗑️ Nuevo presupuesto</button>
     </div>
   </div>
-
+  <canvas id="canvasPres" style="display:none;"></canvas>
   <script>
     let factorActual = 1.5;
     let items = [];
     let codigoPres = '';
+    let fechaTexto = '';
 
     function formatoGs(num) {
       return 'Gs. ' + Math.round(num).toLocaleString('es-PY');
@@ -193,8 +235,9 @@
       const dd = String(h.getDate()).padStart(2, '0');
       const rnd = Math.floor(100 + Math.random() * 900);
       codigoPres = 'PRES-' + yy + mm + dd + '-' + rnd;
+      fechaTexto = dd + '/' + mm + '/' + h.getFullYear();
       document.getElementById('nroPresupuesto').textContent = 'N° ' + codigoPres;
-      document.getElementById('fechaHoy').textContent = 'Fecha: ' + dd + '/' + mm + '/' + h.getFullYear();
+      document.getElementById('fechaHoy').textContent = 'Fecha: ' + fechaTexto;
       actualizarTodo();
     }
 
@@ -212,14 +255,7 @@
       if (costoUnit <= 0) return alert('Ingresá un costo válido.');
 
       const precioUnit = costoUnit * factorActual;
-      items.push({
-        nombre: nombre,
-        cant: cant,
-        costoTotal: costoUnit * cant,
-        subtotal: precioUnit * cant,
-        factor: factorActual
-      });
-
+      items.push({ nombre: nombre, cant: cant, costoTotal: costoUnit * cant, subtotal: precioUnit * cant, factor: factorActual });
       document.getElementById('producto').value = '';
       document.getElementById('cantidad').value = '1';
       document.getElementById('costo').value = '';
@@ -234,7 +270,6 @@
     function actualizarTodo() {
       const cli = document.getElementById('clienteNombre').value.trim();
       document.getElementById('lblCliente').textContent = cli || 'Consumidor Final';
-
       const cont = document.getElementById('listaItems');
       const tbody = document.getElementById('tablaBody');
       cont.innerHTML = '';
@@ -247,60 +282,120 @@
       });
 
       const envio = parseFloat(document.getElementById('envio').value) || 0;
-
       if (items.length === 0) {
         tbody.innerHTML = '<tr><td colspan="3" style="text-align:center; color:#6b7280; padding:18px;">Agregá productos arriba para armar el presupuesto</td></tr>';
       } else {
         let filas = items.map(function(it) {
           return '<tr><td><strong>' + it.cant + '</strong></td><td>' + it.nombre + '</td><td><strong>' + formatoGs(it.subtotal) + '</strong></td></tr>';
         }).join('');
-        if (envio > 0) {
-          filas += '<tr><td>1</td><td>Servicio de Envío / Entrega</td><td><strong>' + formatoGs(envio) + '</strong></td></tr>';
-        }
+        if (envio > 0) filas += '<tr><td>1</td><td>Servicio de Envío / Entrega</td><td><strong>' + formatoGs(envio) + '</strong></td></tr>';
         tbody.innerHTML = filas;
       }
 
       const costoProdTotal = items.reduce(function(acc, it) { return acc + it.costoTotal; }, 0);
       const ventaProdTotal = items.reduce(function(acc, it) { return acc + it.subtotal; }, 0);
       const totalGeneral = ventaProdTotal + envio;
-      const gananciaProd = ventaProdTotal - costoProdTotal;
-
       document.getElementById('precioCliente').textContent = formatoGs(totalGeneral);
       document.getElementById('lblCosto').textContent = formatoGs(costoProdTotal);
-      document.getElementById('lblGanancia').textContent = formatoGs(gananciaProd);
+      document.getElementById('lblGanancia').textContent = formatoGs(ventaProdTotal - costoProdTotal);
+    }
+    function generarImagenPresupuesto() {
+      const envio = parseFloat(document.getElementById('envio').value) || 0;
+      const totalGeneral = items.reduce(function(acc, it) { return acc + it.subtotal; }, 0) + envio;
+      const cli = document.getElementById('clienteNombre').value.trim() || 'Consumidor Final';
+      const filas = items.map(function(it) { return { cant: String(it.cant), desc: it.nombre, sub: formatoGs(it.subtotal) }; });
+      if (envio > 0) filas.push({ cant: '1', desc: 'Servicio de Envío / Entrega', sub: formatoGs(envio) });
+
+      const W = 900, H = 430 + filas.length * 56;
+      const canvas = document.getElementById('canvasPres');
+      canvas.width = W; canvas.height = H;
+      const ctx = canvas.getContext('2d');
+
+      ctx.fillStyle = '#FFFFFF'; ctx.fillRect(0, 0, W, H);
+      ctx.strokeStyle = '#0047AB'; ctx.lineWidth = 8; ctx.strokeRect(4, 4, W - 8, H - 8);
+
+      const logo = document.getElementById('logoImg');
+      if (logo && logo.complete && logo.naturalWidth > 0) {
+        const lh = 92, lw = Math.min(340, lh * (logo.naturalWidth / logo.naturalHeight));
+        ctx.drawImage(logo, 36, 26, lw, lh);
+      } else {
+        ctx.fillStyle = '#0047AB'; ctx.font = 'bold 42px sans-serif'; ctx.fillText('KERO PARAGUAY', 36, 76);
+      }
+
+      ctx.fillStyle = '#0047AB'; ctx.fillRect(W - 350, 28, 314, 40);
+      ctx.fillStyle = '#FFFFFF'; ctx.font = 'bold 19px sans-serif'; ctx.textAlign = 'center';
+      ctx.fillText('PRESUPUESTO N° ' + codigoPres, W - 193, 55);
+
+      ctx.fillStyle = '#4B5563'; ctx.font = '18px sans-serif'; ctx.textAlign = 'right';
+      ctx.fillText('Fecha: ' + fechaTexto, W - 36, 94);
+      ctx.fillText('Hernandarias, Alto Paraná', W - 36, 120);
+
+      ctx.fillStyle = '#F97316'; ctx.fillRect(8, 142, W - 16, 8);
+      ctx.fillStyle = '#EFF6FF'; ctx.fillRect(8, 150, W - 16, 52);
+      ctx.fillStyle = '#1E3A8A'; ctx.font = 'bold 19px sans-serif';
+      ctx.textAlign = 'left'; ctx.fillText('Cliente: ' + cli, 36, 183);
+      ctx.textAlign = 'right'; ctx.fillText('Condición: Contado', W - 36, 183);
+
+      let y = 212;
+      ctx.fillStyle = '#0047AB'; ctx.fillRect(32, y, W - 64, 44);
+      ctx.fillStyle = '#FFFFFF'; ctx.font = 'bold 18px sans-serif';
+      ctx.textAlign = 'left'; ctx.fillText('CANT.', 50, y + 29); ctx.fillText('DESCRIPCIÓN', 140, y + 29);
+      ctx.textAlign = 'right'; ctx.fillText('SUBTOTAL', W - 50, y + 29);
+
+      y += 44;
+      filas.forEach(function(f, idx) {
+        ctx.fillStyle = idx % 2 === 0 ? '#FFFFFF' : '#F9FAFB'; ctx.fillRect(32, y, W - 64, 54);
+        ctx.strokeStyle = '#E5E7EB'; ctx.lineWidth = 1; ctx.strokeRect(32, y, W - 64, 54);
+        ctx.fillStyle = '#111827'; ctx.font = 'bold 19px sans-serif'; ctx.textAlign = 'left'; ctx.fillText(f.cant, 55, y + 34);
+        ctx.font = '19px sans-serif'; ctx.fillText(f.desc.length > 42 ? f.desc.substring(0, 40) + '...' : f.desc, 140, y + 34);
+        ctx.font = 'bold 19px sans-serif'; ctx.textAlign = 'right'; ctx.fillText(f.sub, W - 50, y + 34);
+        y += 54;
+      });
+
+      y += 14;
+      ctx.fillStyle = '#FFF7ED'; ctx.fillRect(32, y, W - 64, 66);
+      ctx.strokeStyle = '#F97316'; ctx.lineWidth = 3; ctx.strokeRect(32, y, W - 64, 66);
+      ctx.fillStyle = '#9A3412'; ctx.font = 'bold 20px sans-serif'; ctx.textAlign = 'left'; ctx.fillText('TOTAL CONTADO (IVA INCL.)', 52, y + 41);
+      ctx.fillStyle = '#0047AB'; ctx.font = 'bold 32px sans-serif'; ctx.textAlign = 'right'; ctx.fillText(formatoGs(totalGeneral), W - 52, y + 44);
+
+      y += 84;
+      ctx.fillStyle = '#4B5563'; ctx.font = '16px sans-serif'; ctx.textAlign = 'left';
+      ctx.fillText('• Factura Electrónica SIFEN / DNIT incluida al instante.', 36, y);
+      ctx.fillText('• Pagos: QR Bancard / SIPAP o Tarjeta Crédito/Débito (hasta 12 cuotas).', 36, y + 25);
+      ctx.fillText('• WhatsApp: 0991 404 000 · Envíos a todo Paraguay · Validez: 48 hs.', 36, y + 50);
+      return canvas;
     }
 
-    function guardarPDF() {
+    function guardarYCompartir() {
       if (items.length === 0) return alert('Agregá al menos un producto.');
-      document.title = codigoPres + ' - Kero Paraguay';
-      window.print();
+      const canvas = generarImagenPresupuesto();
+      const nombreArchivo = codigoPres + '-Kero.png';
+      canvas.toBlob(function(blob) {
+        const link = document.createElement('a');
+        link.href = URL.createObjectURL(blob);
+        link.download = nombreArchivo;
+        document.body.appendChild(link); link.click(); document.body.removeChild(link);
+
+        const archivo = new File([blob], nombreArchivo, { type: 'image/png' });
+        if (navigator.canShare && navigator.canShare({ files: [archivo] })) {
+          navigator.share({ files: [archivo], title: 'Presupuesto ' + codigoPres + ' - Kero Paraguay' }).catch(function() {});
+        } else {
+          alert('Copia guardada (' + nombreArchivo + '). Adjuntala en WhatsApp.');
+        }
+      }, 'image/png');
     }
 
-    function enviarWhatsApp() {
+    function enviarTextoWA() {
       if (items.length === 0) return alert('Agregá al menos un producto.');
       const envio = parseFloat(document.getElementById('envio').value) || 0;
-      const ventaProdTotal = items.reduce(function(acc, it) { return acc + it.subtotal; }, 0);
-      const totalGeneral = ventaProdTotal + envio;
-
-      const detalle = items.map(function(it) {
-        return '- ' + it.cant + 'x ' + it.nombre + ': ' + formatoGs(it.subtotal);
-      }).join('\n');
+      const totalGeneral = items.reduce(function(acc, it) { return acc + it.subtotal; }, 0) + envio;
+      const detalle = items.map(function(it) { return '- ' + it.cant + 'x ' + it.nombre + ': ' + formatoGs(it.subtotal); }).join('\n');
       const lineaEnvio = envio > 0 ? '\n- Envio: ' + formatoGs(envio) : '';
-
-      const texto =
-        '*PRESUPUESTO N° ' + codigoPres + '*\n' +
-        '*KERO PARAGUAY* - "Lo queres, lo tenes..."\n\n' +
-        '*Detalle:*\n' + detalle + lineaEnvio + '\n\n' +
-        '*TOTAL CONTADO: ' + formatoGs(totalGeneral) + '*\n\n' +
-        '*Incluye:* Factura Electronica SIFEN\n' +
-        '*Pagos:* QR Bancard / SIPAP o Tarjeta (hasta 12 cuotas)\n' +
-        '*Envios:* Desde Hernandarias a todo Paraguay';
-
+      const texto = '*PRESUPUESTO N° ' + codigoPres + '*\n*KERO PARAGUAY*\n\n*Detalle:*\n' + detalle + lineaEnvio + '\n\n*TOTAL CONTADO: ' + formatoGs(totalGeneral) + '*\n\n*Incluye:* Factura Electronica SIFEN\n*Pagos:* QR Bancard/SIPAP o Tarjeta hasta 12x';
       let tel = document.getElementById('telefono').value.replace(/\D/g, '');
       if (tel.startsWith('0')) tel = '595' + tel.substring(1);
       const base = String.fromCharCode(104,116,116,112,115,58,47,47,119,97,46,109,101,47);
-      const url = tel ? base + tel + '?text=' + encodeURIComponent(texto) : base + '?text=' + encodeURIComponent(texto);
-      window.open(url, '_blank');
+      window.open(tel ? base + tel + '?text=' + encodeURIComponent(texto) : base + '?text=' + encodeURIComponent(texto), '_blank');
     }
 
     function nuevoPresupuesto() {
@@ -315,3 +410,4 @@
   </script>
 </body>
 </html>
+
