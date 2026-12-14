@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cotizador Rápido | Kero Paraguay</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+    body { background: #f3f4f6; color: #1f2937; padding-bottom: 40px; }
+    .topbar { background: #0047AB; color: #fff; padding: 14px 20px; display: flex; justify-content: space-between; align-items: center; }
+    .topbar h1 { font-size: 18px; font-weight: 700; }
+    .topbar a { color: #fff; text-decoration: none; font-size: 14px; background: rgba(255,255,255,0.18); padding: 6px 12px; border-radius: 8px; }
+    .container { max-width: 520px; margin: 20px auto; padding: 0 16px; }
+    .card { background: #fff; border-radius: 14px; padding: 20px; box-shadow: 0 2px 10px rgba(0,0,0,0.06); margin-bottom: 16px; }
+    label { display: block; font-size: 13px; font-weight: 700; color: #374151; margin-bottom: 6px; margin-top: 14px; }
+    label:first-child { margin-top: 0; }
+    input[type="text"], input[type="number"] {
+      width: 100%; padding: 12px; border: 1.5px solid #d1d5db; border-radius: 10px; font-size: 16px; outline: none;
+    }
+    input:focus { border-color: #0047AB; }
+    .demanda-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 6px; }
+    .demanda-btn {
+      border: 2px solid #d1d5db; background: #fff; border-radius: 10px; padding: 12px 10px; cursor: pointer; text-align: center; transition: 0.15s;
+    }
+    .demanda-btn strong { display: block; font-size: 14px; color: #111827; }
+    .demanda-btn span { font-size: 12px; color: #6b7280; }
+    .demanda-btn.active { border-color: #F97316; background: #fff7ed; }
+    .demanda-btn.active strong { color: #c2410c; }
+    .resultado-box { background: #eff6ff; border: 1.5px solid #bfdbfe; border-radius: 12px; padding: 16px; margin-top: 18px; }
+    .precio-final { font-size: 28px; font-weight: 800; color: #0047AB; margin: 4px 0; }
+    .interno { font-size: 13px; color: #4b5563; display: flex; justify-content: space-between; border-top: 1px dashed #93c5fd; padding-top: 8px; margin-top: 8px; }
+    .preview {
+      width: 100%; background: #f9fafb; border: 1px solid #e5e7eb; border-radius: 10px; padding: 12px;
+      font-size: 14px; color: #111827; white-space: pre-wrap; margin-top: 10px; line-height: 1.45;
+    }
+    .acciones { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 14px; }
+    .btn {
+      border: none; border-radius: 10px; padding: 13px; font-size: 15px; font-weight: 700; cursor: pointer; text-align: center;
+    }
+    .btn-copy { background: #0047AB; color: #fff; }
+    .btn-wa { background: #16a34a; color: #fff; }
+    .btn-clear { background: #e5e7eb; color: #374151; width: 100%; margin-top: 10px; padding: 10px; font-size: 13px; }
+  </style>
+</head>
+<body>
+
+  <div class="topbar">
+    <h1>🧮 Cotizador Kero</h1>
+    <a href="admin.html">← Panel La Casa</a>
+  </div>
+
+  <div class="container">
+    <div class="card">
+      <label for="producto">Nombre del producto</label>
+      <input type="text" id="producto" placeholder="Ej: Amoladora Angular Bosch 900W" oninput="calcular()">
+
+      <label for="costo">Costo del producto (Gs.)</label>
+      <input type="number" id="costo" placeholder="Ej: 1450000" inputmode="numeric" oninput="calcular()">
+
+      <label>Nivel de demanda del producto</label>
+      <div class="demanda-grid">
+        <div class="demanda-btn active" id="btnNormal" onclick="setFactor(1.5)">
+          <strong>No muy demandante</strong>
+          <span>Recargo × 1.5</span>
+        </div>
+        <div class="demanda-btn" id="btnAlta" onclick="setFactor(2.5)">
+          <strong>Muy demandante</strong>
+          <span>Recargo × 2.5</span>
+        </div>
+      </div>
+
+      <label for="telefono">WhatsApp del cliente (opcional)</label>
+      <input type="number" id="telefono" placeholder="Ej: 0981123456" inputmode="numeric">
+
+      <div class="resultado-box">
+        <div style="font-size: 12px; font-weight: 700; color: #1e40af; text-transform: uppercase;">Precio Final al Cliente</div>
+        <div class="precio-final" id="precioCliente">Gs. 0</div>
+        <div class="interno">
+          <span>Costo: <strong id="lblCosto">Gs. 0</strong></span>
+          <span>Ganancia: <strong id="lblGanancia" style="color:#15803d;">Gs. 0</strong></span>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <label>Vista previa del presupuesto para el cliente</label>
+      <div class="preview" id="mensajePreview">Completá el producto y el costo para generar el presupuesto...</div>
+
+      <div class="acciones">
+        <button class="btn btn-copy" id="btnCopiar" onclick="copiarPresupuesto()">📋 Copiar texto</button>
+        <button class="btn btn-wa" onclick="enviarWhatsApp()">💬 Enviar WhatsApp</button>
+      </div>
+      <button class="btn btn-clear" onclick="limpiar()">Limpiar campos</button>
+    </div>
+  </div>
+
+  <script>
+    let factorActual = 1.5;
+
+    function formatoGs(num) {
+      return 'Gs. ' + Math.round(num).toLocaleString('es-PY');
+    }
+
+    function setFactor(nuevoFactor) {
+      factorActual = nuevoFactor;
+      document.getElementById('btnNormal').classList.toggle('active', nuevoFactor === 1.5);
+      document.getElementById('btnAlta').classList.toggle('active', nuevoFactor === 2.5);
+      calcular();
+    }
+
+    function calcular() {
+      const nombre = document.getElementById('producto').value.trim() || 'Producto cotizado';
+      const costo = parseFloat(document.getElementById('costo').value) || 0;
+      const precioFinal = costo * factorActual;
+      const ganancia = precioFinal - costo;
+
+      document.getElementById('precioCliente').textContent = formatoGs(precioFinal);
+      document.getElementById('lblCosto').textContent = formatoGs(costo);
+      document.getElementById('lblGanancia').textContent = formatoGs(ganancia);
+
+      if (costo <= 0) {
+        document.getElementById('mensajePreview').textContent = 'Completá el producto y el costo para generar el presupuesto...';
+        return;
+      }
+
+      const texto =
+        `*PRESUPUESTO - KERO PARAGUAY*\n` +
+        `_"Lo querés, lo tenés..."_\n\n` +
+        `📦 *Producto:* ${nombre}\n` +
+        `💰 *Precio Contado:* ${formatoGs(precioFinal)}\n\n` +
+        `✅ *Incluye:* Factura Electrónica SIFEN\n` +
+        `💳 *Formas de pago:* QR Bancard / SIPAP o Tarjeta de Crédito/Débito (hasta 12 cuotas)\n` +
+        `🚚 *Envíos:* A todo Paraguay desde Hernandarias\n\n` +
+        `_Presupuesto sujeto a disponibilidad de stock._`;
+
+      document.getElementById('mensajePreview').textContent = texto;
+    }
+
+    function copiarPresupuesto() {
+      const costo = parseFloat(document.getElementById('costo').value) || 0;
+      if (costo <= 0) return alert('Ingresá primero el costo del producto.');
+      const texto = document.getElementById('mensajePreview').textContent;
+      navigator.clipboard.writeText(texto).then(() => {
+        const btn = document.getElementById('btnCopiar');
+        btn.textContent = '✅ ¡Copiado!';
+        setTimeout(() => btn.textContent = '📋 Copiar texto', 1800);
+      });
+    }
+
+    function enviarWhatsApp() {
+      const costo = parseFloat(document.getElementById('costo').value) || 0;
+      if (costo <= 0) return alert('Ingresá primero el costo del producto.');
+      const texto = encodeURIComponent(document.getElementById('mensajePreview').textContent);
+      let tel = document.getElementById('telefono').value.replace(/\D/g, '');
+      if (tel.startsWith('0')) tel = '595' + tel.substring(1);
+      const base = String.fromCharCode(104,116,116,112,115,58,47,47,119,97,46,109,101,47);
+      const url = tel ? `${base}${tel}?text=${texto}` : `${base}?text=${texto}`;
+      window.open(url, '_blank');
+    }
+
+    function limpiar() {
+      document.getElementById('producto').value = '';
+      document.getElementById('costo').value = '';
+      document.getElementById('telefono').value = '';
+      calcular();
+    }
+  </script>
+</body>
+</html>
