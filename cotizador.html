@@ -9,15 +9,11 @@
     body { background: #f3f4f6; color: #1f2937; padding-bottom: 40px; }
     .topbar { background: #0047AB; color: #fff; padding: 12px 16px; display: flex; justify-content: space-between; align-items: center; }
     .brand { display: flex; align-items: center; gap: 10px; }
-    .brand img { height: 38px; width: 38px; object-fit: cover; border-radius: 8px; background: #fff; }
-    .brand h1 { font-size: 16px; font-weight: 800; line-height: 1.1; }
-    .brand span { font-size: 11px; opacity: 0.9; display: block; }
+    .brand img { height: 38px; width: auto; border-radius: 6px; background: #fff; padding: 2px 5px; }
+    .brand h1 { font-size: 16px; font-weight: 800; }
     .topbar a { color: #fff; text-decoration: none; font-size: 13px; background: rgba(255,255,255,0.2); padding: 7px 11px; border-radius: 8px; font-weight: 600; }
-    .container { max-width: 540px; margin: 16px auto; padding: 0 14px; }
+    .container { max-width: 600px; margin: 16px auto; padding: 0 14px; }
     .card { background: #fff; border-radius: 14px; padding: 16px; box-shadow: 0 2px 10px rgba(0,0,0,0.06); margin-bottom: 14px; }
-    .pres-header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #e5e7eb; padding-bottom: 10px; margin-bottom: 12px; }
-    .pres-badge { background: #fff7ed; color: #c2410c; border: 1px solid #fed7aa; font-weight: 800; font-size: 13px; padding: 4px 10px; border-radius: 8px; }
-    .btn-mini { background: #f3f4f6; border: 1px solid #d1d5db; border-radius: 6px; padding: 5px 9px; font-size: 12px; cursor: pointer; font-weight: 600; }
     label { display: block; font-size: 12px; font-weight: 700; color: #374151; margin-bottom: 5px; margin-top: 12px; }
     label:first-child { margin-top: 0; }
     input[type="text"], input[type="number"] {
@@ -26,57 +22,71 @@
     input:focus { border-color: #0047AB; }
     .row-2 { display: grid; grid-template-columns: 80px 1fr; gap: 10px; }
     .demanda-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 5px; }
-    .demanda-btn {
-      border: 2px solid #d1d5db; background: #fff; border-radius: 10px; padding: 10px 6px; cursor: pointer; text-align: center;
-    }
+    .demanda-btn { border: 2px solid #d1d5db; background: #fff; border-radius: 10px; padding: 10px 6px; cursor: pointer; text-align: center; }
     .demanda-btn strong { display: block; font-size: 13px; color: #111827; }
     .demanda-btn span { font-size: 11px; color: #6b7280; }
     .demanda-btn.active { border-color: #F97316; background: #fff7ed; }
     .demanda-btn.active strong { color: #c2410c; }
-    .btn-add {
-      width: 100%; margin-top: 14px; background: #F97316; color: #fff; border: none; border-radius: 10px;
-      padding: 12px; font-size: 15px; font-weight: 800; cursor: pointer;
-    }
+    .btn-add { width: 100%; margin-top: 14px; background: #F97316; color: #fff; border: none; border-radius: 10px; padding: 12px; font-size: 15px; font-weight: 800; cursor: pointer; }
     .item-lista { border: 1px solid #e5e7eb; border-radius: 10px; padding: 10px; margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center; gap: 8px; background: #fafafa; }
-    .item-info { flex: 1; min-width: 0; }
-    .item-info strong { font-size: 14px; color: #111827; display: block; word-wrap: break-word; }
-    .item-info small { font-size: 12px; color: #6b7280; display: block; margin-top: 2px; }
-    .btn-del { background: #fee2e2; color: #b91c1c; border: none; border-radius: 8px; padding: 6px 10px; font-weight: 700; cursor: pointer; font-size: 12px; flex-shrink: 0; }
-    .resultado-box { background: #eff6ff; border: 1.5px solid #bfdbfe; border-radius: 12px; padding: 14px; margin-top: 14px; }
-    .precio-final { font-size: 26px; font-weight: 800; color: #0047AB; margin: 2px 0; }
-    .interno { font-size: 12px; color: #4b5563; display: flex; justify-content: space-between; border-top: 1px dashed #93c5fd; padding-top: 8px; margin-top: 8px; }
-    .preview {
-      width: 100%; background: #f9fafb; border: 1px solid #e5e7eb; border-radius: 10px; padding: 12px;
-      font-size: 13px; color: #111827; white-space: pre-wrap; word-wrap: break-word; margin-top: 8px; line-height: 1.45;
+    .item-info { flex: 1; }
+    .item-info strong { font-size: 14px; color: #111827; display: block; }
+    .item-info small { font-size: 12px; color: #6b7280; }
+    .btn-del { background: #fee2e2; color: #b91c1c; border: none; border-radius: 8px; padding: 6px 10px; font-weight: 700; cursor: pointer; }
+    .interno { font-size: 12px; color: #4b5563; display: flex; justify-content: space-between; background: #f8fafc; padding: 10px; border-radius: 8px; margin-top: 12px; border: 1px solid #e2e8f0; }
+
+    /* HOJA DE PRESUPUESTO VISUAL */
+    .hoja-presupuesto {
+      background: #fff; border: 2px solid #0047AB; border-radius: 12px; overflow: hidden; margin-top: 8px;
     }
-    .acciones { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px; }
+    .hoja-top {
+      background: #fff; padding: 16px; display: flex; justify-content: space-between; align-items: center; border-bottom: 4px solid #F97316;
+    }
+    .hoja-top img { height: 52px; width: auto; }
+    .hoja-meta { text-align: right; }
+    .hoja-meta .tag { background: #0047AB; color: #fff; font-weight: 800; font-size: 12px; padding: 4px 10px; border-radius: 6px; display: inline-block; }
+    .hoja-meta p { font-size: 11px; color: #4b5563; margin-top: 4px; }
+    .hoja-cliente { background: #eff6ff; padding: 10px 16px; font-size: 13px; color: #1e3a8a; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 6px; }
+    .hoja-tabla { width: 100%; border-collapse: collapse; font-size: 13px; }
+    .hoja-tabla th { background: #0047AB; color: #fff; text-align: left; padding: 9px 12px; font-size: 12px; }
+    .hoja-tabla th:last-child, .hoja-tabla td:last-child { text-align: right; }
+    .hoja-tabla td { padding: 10px 12px; border-bottom: 1px solid #e5e7eb; }
+    .hoja-total { background: #fff7ed; padding: 14px 16px; display: flex; justify-content: space-between; align-items: center; border-top: 2px solid #F97316; }
+    .hoja-total span { font-size: 13px; font-weight: 800; color: #9a3412; }
+    .hoja-total strong { font-size: 22px; font-weight: 900; color: #0047AB; }
+    .hoja-foot { background: #f9fafb; padding: 10px 16px; font-size: 11px; color: #4b5563; line-height: 1.5; border-top: 1px solid #e5e7eb; }
+
+    .acciones { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 14px; }
     .btn { border: none; border-radius: 10px; padding: 13px 8px; font-size: 14px; font-weight: 700; cursor: pointer; text-align: center; }
-    .btn-copy { background: #0047AB; color: #fff; }
+    .btn-pdf { background: #0047AB; color: #fff; }
     .btn-wa { background: #16a34a; color: #fff; }
     .btn-clear { background: #e5e7eb; color: #374151; width: 100%; margin-top: 10px; padding: 10px; font-size: 13px; }
+
+    @media print {
+      body { background: #fff; padding: 0; }
+      .no-print { display: none !important; }
+      .container { max-width: 100%; margin: 0; padding: 0; }
+      .card { box-shadow: none; padding: 0; }
+      .hoja-presupuesto { border: 2px solid #0047AB; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    }
   </style>
 </head>
 <body>
-  <div class="topbar">
+  <div class="topbar no-print">
     <div class="brand">
-      <img src="logo.jpg" alt="Kero Paraguay">
-      <div>
-        <h1>Cotizador Kero</h1>
-        <span>Lo querés, lo tenés...</span>
-      </div>
+      <img src="logo.jpg" alt="Kero">
+      <h1>Cotizador Pro</h1>
     </div>
     <a href="admin.html">← Panel La Casa</a>
   </div>
 
   <div class="container">
-    <div class="card">
-      <div class="pres-header">
-        <span class="pres-badge" id="nroPresupuesto">N° PRES-000</span>
-        <button class="btn-mini" onclick="generarNro()">↻ Nuevo N°</button>
-      </div>
+    <div class="card no-print">
+      <label for="clienteNombre">Nombre del cliente (opcional)</label>
+      <input type="text" id="clienteNombre" placeholder="Ej: Juan Pérez / Constructora..." oninput="actualizarTodo()">
 
       <label for="producto">Producto a agregar</label>
-      <input type="text" id="producto" placeholder="Ej: Amoladora Angular Bosch 900W">
+      <input type="text" id="producto" placeholder="Ej: Taladro Percutor Bosch">
 
       <div class="row-2">
         <div>
@@ -101,40 +111,69 @@
         </div>
       </div>
 
-      <button class="btn-add" onclick="agregarItem()">+ Agregar producto</button>
-    </div>
+      <button class="btn-add" onclick="agregarItem()">+ Agregar al presupuesto</button>
 
-    <div class="card">
-      <label>Productos cargados (<span id="contItems">0</span>)</label>
-      <div id="listaItems" style="margin-top:8px;">
-        <p style="font-size:13px; color:#6b7280;">Todavía no agregaste productos.</p>
-      </div>
+      <div id="listaItems" style="margin-top:12px;"></div>
 
-      <label for="envio">Costo de envío opcional (Gs.)</label>
-      <input type="number" id="envio" placeholder="Dejá vacío si no aplica" inputmode="numeric" oninput="actualizarTodo()">
-
-      <label for="telefono">WhatsApp del cliente (opcional)</label>
-      <input type="number" id="telefono" placeholder="Ej: 0981123456" inputmode="numeric">
-
-      <div class="resultado-box">
-        <div style="font-size:11px; font-weight:700; color:#1e40af; text-transform:uppercase;">Total Presupuesto al Cliente</div>
-        <div class="precio-final" id="precioCliente">Gs. 0</div>
-        <div class="interno">
-          <span>Costo: <strong id="lblCosto">Gs. 0</strong></span>
-          <span>Ganancia: <strong id="lblGanancia" style="color:#15803d;">Gs. 0</strong></span>
+      <div class="row-2" style="grid-template-columns: 1fr 1fr; margin-top:8px;">
+        <div>
+          <label for="envio">Envío opcional (Gs.)</label>
+          <input type="number" id="envio" placeholder="0" inputmode="numeric" oninput="actualizarTodo()">
+        </div>
+        <div>
+          <label for="telefono">WhatsApp cliente</label>
+          <input type="number" id="telefono" placeholder="0981123456" inputmode="numeric">
         </div>
       </div>
+
+      <div class="interno">
+        <span>Tu costo: <strong id="lblCosto">Gs. 0</strong></span>
+        <span>Tu ganancia: <strong id="lblGanancia" style="color:#15803d;">Gs. 0</strong></span>
+      </div>
     </div>
 
     <div class="card">
-      <label>Vista previa del mensaje</label>
-      <div class="preview" id="mensajePreview">Agregá un producto para ver el presupuesto...</div>
-
-      <div class="acciones">
-        <button class="btn btn-copy" id="btnCopiar" onclick="copiarPresupuesto()">📋 Copiar texto</button>
-        <button class="btn btn-wa" onclick="enviarWhatsApp()">💬 Enviar WhatsApp</button>
+      <div class="hoja-presupuesto" id="areaImpresion">
+        <div class="hoja-top">
+          <img src="logo.jpg" alt="Kero Tienda Online">
+          <div class="hoja-meta">
+            <span class="tag" id="nroPresupuesto">PRESUPUESTO N° 000</span>
+            <p id="fechaHoy"></p>
+            <p>Hernandarias, Alto Paraná</p>
+          </div>
+        </div>
+        <div class="hoja-cliente">
+          <span><strong>Cliente:</strong> <span id="lblCliente">Consumidor Final</span></span>
+          <span><strong>Condición:</strong> Contado</span>
+        </div>
+        <table class="hoja-tabla">
+          <thead>
+            <tr>
+              <th>Cant.</th>
+              <th>Descripción</th>
+              <th>Subtotal</th>
+            </tr>
+          </thead>
+          <tbody id="tablaBody">
+            <tr><td colspan="3" style="text-align:center; color:#6b7280; padding:18px;">Agregá productos arriba para armar el presupuesto</td></tr>
+          </tbody>
+        </table>
+        <div class="hoja-total">
+          <span>TOTAL CONTADO (IVA INCL.)</span>
+          <strong id="precioCliente">Gs. 0</strong>
+        </div>
+        <div class="hoja-foot">
+          • <strong>Factura Electrónica SIFEN / DNIT</strong> incluida.<br>
+          • <strong>Pagos:</strong> QR Bancard / SIPAP o Tarjeta Crédito/Débito (hasta 12 cuotas).<br>
+          • <strong>Contacto:</strong> WhatsApp 0991 404 000 · Validez: 48 hs sujeto a stock.
+        </div>
       </div>
-      <button class="btn btn-clear" onclick="nuevoPresupuesto()">🗑️ Vaciar todo y empezar nuevo</button>
+
+      <div class="acciones no-print">
+        <button class="btn btn-pdf" onclick="guardarPDF()">📄 Guardar / Enviar PDF</button>
+        <button class="btn btn-wa" onclick="enviarWhatsApp()">💬 Enviar texto WA</button>
+      </div>
+      <button class="btn btn-clear no-print" onclick="nuevoPresupuesto()">🗑️ Nuevo presupuesto</button>
     </div>
   </div>
 
@@ -147,7 +186,7 @@
       return 'Gs. ' + Math.round(num).toLocaleString('es-PY');
     }
 
-    function generarNro() {
+    function iniciar() {
       const h = new Date();
       const yy = String(h.getFullYear()).slice(-2);
       const mm = String(h.getMonth() + 1).padStart(2, '0');
@@ -155,6 +194,7 @@
       const rnd = Math.floor(100 + Math.random() * 900);
       codigoPres = 'PRES-' + yy + mm + dd + '-' + rnd;
       document.getElementById('nroPresupuesto').textContent = 'N° ' + codigoPres;
+      document.getElementById('fechaHoy').textContent = 'Fecha: ' + dd + '/' + mm + '/' + h.getFullYear();
       actualizarTodo();
     }
 
@@ -192,86 +232,86 @@
     }
 
     function actualizarTodo() {
+      const cli = document.getElementById('clienteNombre').value.trim();
+      document.getElementById('lblCliente').textContent = cli || 'Consumidor Final';
+
       const cont = document.getElementById('listaItems');
-      document.getElementById('contItems').textContent = items.length;
+      const tbody = document.getElementById('tablaBody');
+      cont.innerHTML = '';
+
+      items.forEach(function(it, i) {
+        const div = document.createElement('div');
+        div.className = 'item-lista';
+        div.innerHTML = '<div class="item-info"><strong>' + it.cant + 'x ' + it.nombre + '</strong><small>Costo: ' + formatoGs(it.costoTotal) + ' · ×' + it.factor + '</small></div><button class="btn-del" onclick="eliminarItem(' + i + ')">✕</button>';
+        cont.appendChild(div);
+      });
+
+      const envio = parseFloat(document.getElementById('envio').value) || 0;
 
       if (items.length === 0) {
-        cont.innerHTML = '<p style="font-size:13px; color:#6b7280;">Todavía no agregaste productos.</p>';
+        tbody.innerHTML = '<tr><td colspan="3" style="text-align:center; color:#6b7280; padding:18px;">Agregá productos arriba para armar el presupuesto</td></tr>';
       } else {
-        cont.innerHTML = '';
-        items.forEach(function(it, i) {
-          const div = document.createElement('div');
-          div.className = 'item-lista';
-          div.innerHTML =
-            '<div class="item-info"><strong>' + it.cant + 'x ' + it.nombre + '</strong>' +
-            '<small>' + formatoGs(it.subtotal) + ' (costo: ' + formatoGs(it.costoTotal) + ' · ×' + it.factor + ')</small></div>' +
-            '<button class="btn-del" onclick="eliminarItem(' + i + ')">✕</button>';
-          cont.appendChild(div);
-        });
+        let filas = items.map(function(it) {
+          return '<tr><td><strong>' + it.cant + '</strong></td><td>' + it.nombre + '</td><td><strong>' + formatoGs(it.subtotal) + '</strong></td></tr>';
+        }).join('');
+        if (envio > 0) {
+          filas += '<tr><td>1</td><td>Servicio de Envío / Entrega</td><td><strong>' + formatoGs(envio) + '</strong></td></tr>';
+        }
+        tbody.innerHTML = filas;
       }
 
       const costoProdTotal = items.reduce(function(acc, it) { return acc + it.costoTotal; }, 0);
       const ventaProdTotal = items.reduce(function(acc, it) { return acc + it.subtotal; }, 0);
-      const envio = parseFloat(document.getElementById('envio').value) || 0;
       const totalGeneral = ventaProdTotal + envio;
       const gananciaProd = ventaProdTotal - costoProdTotal;
 
       document.getElementById('precioCliente').textContent = formatoGs(totalGeneral);
       document.getElementById('lblCosto').textContent = formatoGs(costoProdTotal);
       document.getElementById('lblGanancia').textContent = formatoGs(gananciaProd);
-
-      if (items.length === 0) {
-        document.getElementById('mensajePreview').textContent = 'Agregá un producto para ver el presupuesto...';
-        return;
-      }
-
-      const detalle = items.map(function(it) {
-        return '• *' + it.cant + 'x ' + it.nombre + '*: ' + formatoGs(it.subtotal);
-      }).join('\n');
-
-      const lineaEnvio = envio > 0 ? '\n🚚 *Envío:* ' + formatoGs(envio) : '';
-
-      const texto =
-        '*PRESUPUESTO N° ' + codigoPres + '*\n' +
-        '*KERO PARAGUAY* — _"Lo querés, lo tenés..."_\n\n' +
-        '📦 *Detalle:*\n' + detalle + lineaEnvio + '\n\n' +
-        '💰 *TOTAL CONTADO: ' + formatoGs(totalGeneral) + '*\n\n' +
-        '✅ *Incluye:* Factura Electrónica SIFEN\n' +
-        '💳 *Formas de pago:* QR Bancard / SIPAP o Tarjeta (hasta 12 cuotas)\n' +
-        '📍 *Despacho:* Desde Hernandarias a todo Paraguay\n\n' +
-        '_Presupuesto válido por 48 hs sujeto a stock._';
-
-      document.getElementById('mensajePreview').textContent = texto;
     }
 
-    function copiarPresupuesto() {
+    function guardarPDF() {
       if (items.length === 0) return alert('Agregá al menos un producto.');
-      const texto = document.getElementById('mensajePreview').textContent;
-      navigator.clipboard.writeText(texto).then(function() {
-        const btn = document.getElementById('btnCopiar');
-        btn.textContent = '✅ ¡Copiado!';
-        setTimeout(function() { btn.textContent = '📋 Copiar texto'; }, 1800);
-      });
+      document.title = codigoPres + ' - Kero Paraguay';
+      window.print();
     }
 
     function enviarWhatsApp() {
       if (items.length === 0) return alert('Agregá al menos un producto.');
-      const texto = encodeURIComponent(document.getElementById('mensajePreview').textContent);
+      const envio = parseFloat(document.getElementById('envio').value) || 0;
+      const ventaProdTotal = items.reduce(function(acc, it) { return acc + it.subtotal; }, 0);
+      const totalGeneral = ventaProdTotal + envio;
+
+      const detalle = items.map(function(it) {
+        return '- ' + it.cant + 'x ' + it.nombre + ': ' + formatoGs(it.subtotal);
+      }).join('\n');
+      const lineaEnvio = envio > 0 ? '\n- Envio: ' + formatoGs(envio) : '';
+
+      const texto =
+        '*PRESUPUESTO N° ' + codigoPres + '*\n' +
+        '*KERO PARAGUAY* - "Lo queres, lo tenes..."\n\n' +
+        '*Detalle:*\n' + detalle + lineaEnvio + '\n\n' +
+        '*TOTAL CONTADO: ' + formatoGs(totalGeneral) + '*\n\n' +
+        '*Incluye:* Factura Electronica SIFEN\n' +
+        '*Pagos:* QR Bancard / SIPAP o Tarjeta (hasta 12 cuotas)\n' +
+        '*Envios:* Desde Hernandarias a todo Paraguay';
+
       let tel = document.getElementById('telefono').value.replace(/\D/g, '');
       if (tel.startsWith('0')) tel = '595' + tel.substring(1);
       const base = String.fromCharCode(104,116,116,112,115,58,47,47,119,97,46,109,101,47);
-      const url = tel ? base + tel + '?text=' + texto : base + '?text=' + texto;
+      const url = tel ? base + tel + '?text=' + encodeURIComponent(texto) : base + '?text=' + encodeURIComponent(texto);
       window.open(url, '_blank');
     }
 
     function nuevoPresupuesto() {
       items.length = 0;
+      document.getElementById('clienteNombre').value = '';
       document.getElementById('envio').value = '';
       document.getElementById('telefono').value = '';
-      generarNro();
+      iniciar();
     }
 
-    generarNro();
+    iniciar();
   </script>
 </body>
 </html>
