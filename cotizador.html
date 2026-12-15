@@ -245,64 +245,64 @@
       const filas = items.map(function(it) { return { cant: String(it.cant), desc: it.nombre, sub: formatoGs(it.subtotal) }; });
       if (envio > 0) filas.push({ cant: '1', desc: 'Servicio de Envío / Entrega', sub: formatoGs(envio) });
 
-      const W = 1000, H = Math.max(1480, 760 + filas.length * 64);
+      const W = 860, H = 640 + filas.length * 60;
       const canvas = document.getElementById('canvasPres');
       canvas.width = W; canvas.height = H;
       const ctx = canvas.getContext('2d');
 
       ctx.fillStyle = '#FFFFFF'; ctx.fillRect(0, 0, W, H);
-      ctx.strokeStyle = '#0047AB'; ctx.lineWidth = 12; ctx.strokeRect(6, 6, W - 12, H - 12);
+      ctx.strokeStyle = '#0047AB'; ctx.lineWidth = 10; ctx.strokeRect(5, 5, W - 10, H - 10);
 
       const logo = document.getElementById('logoImg');
       if (logo && logo.complete && logo.naturalWidth > 0) {
-        const lh = 210, lw = Math.min(540, lh * (logo.naturalWidth / logo.naturalHeight));
-        ctx.drawImage(logo, 36, 26, lw, lh);
+        const lh = 195, lw = Math.min(480, lh * (logo.naturalWidth / logo.naturalHeight));
+        ctx.drawImage(logo, 32, 22, lw, lh);
       } else {
-        ctx.fillStyle = '#0047AB'; ctx.font = 'bold 54px sans-serif'; ctx.fillText('KERO PARAGUAY', 40, 130);
+        ctx.fillStyle = '#0047AB'; ctx.font = 'bold 48px sans-serif'; ctx.fillText('KERO PARAGUAY', 36, 120);
       }
 
-      ctx.fillStyle = '#0047AB'; ctx.fillRect(W - 375, 42, 335, 50);
-      ctx.fillStyle = '#FFFFFF'; ctx.font = 'bold 21px sans-serif'; ctx.textAlign = 'center';
-      ctx.fillText('PRESUPUESTO N° ' + codigoPres, W - 207, 74);
+      ctx.fillStyle = '#0047AB'; ctx.fillRect(W - 335, 36, 300, 46);
+      ctx.fillStyle = '#FFFFFF'; ctx.font = 'bold 19px sans-serif'; ctx.textAlign = 'center';
+      ctx.fillText('PRESUPUESTO N° ' + codigoPres, W - 185, 66);
 
-      ctx.fillStyle = '#374151'; ctx.font = '21px sans-serif'; ctx.textAlign = 'right';
-      ctx.fillText('Fecha: ' + fechaTexto, W - 40, 128);
-      ctx.fillText('Hernandarias, Alto Paraná', W - 40, 160);
-      ctx.fillText('WhatsApp: 0991 404 000', W - 40, 192);
+      ctx.fillStyle = '#374151'; ctx.font = '19px sans-serif'; ctx.textAlign = 'right';
+      ctx.fillText('Fecha: ' + fechaTexto, W - 36, 118);
+      ctx.fillText('Hernandarias, Alto Paraná', W - 36, 148);
+      ctx.fillText('WhatsApp: 0991 404 000', W - 36, 178);
 
-      ctx.fillStyle = '#F97316'; ctx.fillRect(12, 252, W - 24, 10);
-      ctx.fillStyle = '#EFF6FF'; ctx.fillRect(12, 262, W - 24, 68);
-      ctx.fillStyle = '#1E3A8A'; ctx.font = 'bold 23px sans-serif';
-      ctx.textAlign = 'left'; ctx.fillText('Cliente: ' + cli, 40, 304);
-      ctx.textAlign = 'right'; ctx.fillText('Condición: Contado', W - 40, 304);
+      ctx.fillStyle = '#F97316'; ctx.fillRect(10, 232, W - 20, 9);
+      ctx.fillStyle = '#EFF6FF'; ctx.fillRect(10, 241, W - 20, 60);
+      ctx.fillStyle = '#1E3A8A'; ctx.font = 'bold 21px sans-serif';
+      ctx.textAlign = 'left'; ctx.fillText('Cliente: ' + cli, 36, 279);
+      ctx.textAlign = 'right'; ctx.fillText('Condición: Contado', W - 36, 279);
 
-      let y = 352;
-      ctx.fillStyle = '#0047AB'; ctx.fillRect(38, y, W - 76, 54);
-      ctx.fillStyle = '#FFFFFF'; ctx.font = 'bold 21px sans-serif';
-      ctx.textAlign = 'left'; ctx.fillText('CANT.', 58, y + 35); ctx.fillText('DESCRIPCIÓN DEL PRODUCTO', 155, y + 35);
-      ctx.textAlign = 'right'; ctx.fillText('SUBTOTAL', W - 58, y + 35);
+      let y = 320;
+      ctx.fillStyle = '#0047AB'; ctx.fillRect(34, y, W - 68, 50);
+      ctx.fillStyle = '#FFFFFF'; ctx.font = 'bold 19px sans-serif';
+      ctx.textAlign = 'left'; ctx.fillText('CANT.', 52, y + 32); ctx.fillText('DESCRIPCIÓN', 142, y + 32);
+      ctx.textAlign = 'right'; ctx.fillText('SUBTOTAL', W - 52, y + 32);
 
-      y += 54;
+      y += 50;
       filas.forEach(function(f, idx) {
-        ctx.fillStyle = idx % 2 === 0 ? '#FFFFFF' : '#F9FAFB'; ctx.fillRect(38, y, W - 76, 62);
-        ctx.strokeStyle = '#E5E7EB'; ctx.lineWidth = 1.5; ctx.strokeRect(38, y, W - 76, 62);
-        ctx.fillStyle = '#111827'; ctx.font = 'bold 22px sans-serif'; ctx.textAlign = 'left'; ctx.fillText(f.cant, 64, y + 40);
-        ctx.font = '22px sans-serif'; ctx.fillText(f.desc.length > 42 ? f.desc.substring(0, 40) + '...' : f.desc, 155, y + 40);
-        ctx.font = 'bold 22px sans-serif'; ctx.textAlign = 'right'; ctx.fillText(f.sub, W - 58, y + 40);
-        y += 62;
+        ctx.fillStyle = idx % 2 === 0 ? '#FFFFFF' : '#F9FAFB'; ctx.fillRect(34, y, W - 68, 58);
+        ctx.strokeStyle = '#E5E7EB'; ctx.lineWidth = 1.5; ctx.strokeRect(34, y, W - 68, 58);
+        ctx.fillStyle = '#111827'; ctx.font = 'bold 20px sans-serif'; ctx.textAlign = 'left'; ctx.fillText(f.cant, 58, y + 37);
+        ctx.font = '20px sans-serif'; ctx.fillText(f.desc.length > 38 ? f.desc.substring(0, 36) + '...' : f.desc, 142, y + 37);
+        ctx.font = 'bold 20px sans-serif'; ctx.textAlign = 'right'; ctx.fillText(f.sub, W - 52, y + 37);
+        y += 58;
       });
 
-      const yTotal = Math.max(y + 30, H - 300);
-      ctx.fillStyle = '#FFF7ED'; ctx.fillRect(38, yTotal, W - 76, 84);
-      ctx.strokeStyle = '#F97316'; ctx.lineWidth = 4; ctx.strokeRect(38, yTotal, W - 76, 84);
-      ctx.fillStyle = '#9A3412'; ctx.font = 'bold 24px sans-serif'; ctx.textAlign = 'left'; ctx.fillText('TOTAL CONTADO (IVA INCL.)', 60, yTotal + 51);
-      ctx.fillStyle = '#0047AB'; ctx.font = 'bold 40px sans-serif'; ctx.textAlign = 'right'; ctx.fillText(formatoGs(totalGeneral), W - 60, yTotal + 55);
+      const yTotal = y + 24;
+      ctx.fillStyle = '#FFF7ED'; ctx.fillRect(34, yTotal, W - 68, 76);
+      ctx.strokeStyle = '#F97316'; ctx.lineWidth = 4; ctx.strokeRect(34, yTotal, W - 68, 76);
+      ctx.fillStyle = '#9A3412'; ctx.font = 'bold 22px sans-serif'; ctx.textAlign = 'left'; ctx.fillText('TOTAL CONTADO (IVA INCL.)', 54, yTotal + 47);
+      ctx.fillStyle = '#0047AB'; ctx.font = 'bold 36px sans-serif'; ctx.textAlign = 'right'; ctx.fillText(formatoGs(totalGeneral), W - 54, yTotal + 50);
 
-      const yPie = yTotal + 125;
-      ctx.fillStyle = '#374151'; ctx.font = '19px sans-serif'; ctx.textAlign = 'left';
-      ctx.fillText('• Factura Electrónica SIFEN / DNIT incluida al instante.', 40, yPie);
-      ctx.fillText('• Medios de pago: QR Bancard / SIPAP o Tarjeta Crédito/Débito (hasta 12 cuotas).', 40, yPie + 32);
-      ctx.fillText('• Entregas en Hernandarias y envíos rápidos a todo Paraguay · Validez: 48 hs.', 40, yPie + 64);
+      const yPie = yTotal + 114;
+      ctx.fillStyle = '#374151'; ctx.font = '18px sans-serif'; ctx.textAlign = 'left';
+      ctx.fillText('• Factura Electrónica SIFEN / DNIT incluida al instante.', 36, yPie);
+      ctx.fillText('• Medios de pago: QR Bancard / SIPAP o Tarjeta Crédito/Débito (hasta 12 cuotas).', 36, yPie + 30);
+      ctx.fillText('• Entregas en Hernandarias y envíos rápidos a todo Paraguay · Validez: 48 hs.', 36, yPie + 60);
       return canvas;
     }
     function guardarYCompartir() {
