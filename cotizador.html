@@ -36,7 +36,7 @@
     .interno { font-size: 12px; color: #4b5563; display: flex; justify-content: space-between; background: #f8fafc; padding: 10px; border-radius: 8px; margin-top: 12px; border: 1px solid #e2e8f0; }
     .hoja-presupuesto { background: #fff; border: 2px solid #0047AB; border-radius: 12px; overflow: hidden; margin-top: 6px; }
     .hoja-top { background: #fff; padding: 14px 16px; display: flex; justify-content: space-between; align-items: center; border-bottom: 4px solid #F97316; gap: 10px; }
-    .hoja-top img { height: 68px; width: auto; max-width: 55%; object-fit: contain; }
+    .hoja-top img { height: 76px; width: auto; max-width: 58%; object-fit: contain; }
     .hoja-meta { text-align: right; }
     .hoja-meta .tag { background: #0047AB; color: #fff; font-weight: 800; font-size: 11px; padding: 4px 9px; border-radius: 6px; display: inline-block; }
     .hoja-meta p { font-size: 11px; color: #4b5563; margin-top: 3px; }
@@ -245,63 +245,64 @@
       const filas = items.map(function(it) { return { cant: String(it.cant), desc: it.nombre, sub: formatoGs(it.subtotal) }; });
       if (envio > 0) filas.push({ cant: '1', desc: 'Servicio de Envío / Entrega', sub: formatoGs(envio) });
 
-      const W = 960, H = 480 + filas.length * 58;
+      const W = 1000, H = Math.max(1480, 760 + filas.length * 64);
       const canvas = document.getElementById('canvasPres');
       canvas.width = W; canvas.height = H;
       const ctx = canvas.getContext('2d');
 
       ctx.fillStyle = '#FFFFFF'; ctx.fillRect(0, 0, W, H);
-      ctx.strokeStyle = '#0047AB'; ctx.lineWidth = 10; ctx.strokeRect(5, 5, W - 10, H - 10);
+      ctx.strokeStyle = '#0047AB'; ctx.lineWidth = 12; ctx.strokeRect(6, 6, W - 12, H - 12);
 
       const logo = document.getElementById('logoImg');
       if (logo && logo.complete && logo.naturalWidth > 0) {
-        const lh = 140, lw = Math.min(480, lh * (logo.naturalWidth / logo.naturalHeight));
-        ctx.drawImage(logo, 32, 20, lw, lh);
+        const lh = 210, lw = Math.min(540, lh * (logo.naturalWidth / logo.naturalHeight));
+        ctx.drawImage(logo, 36, 26, lw, lh);
       } else {
-        ctx.fillStyle = '#0047AB'; ctx.font = 'bold 46px sans-serif'; ctx.fillText('KERO PARAGUAY', 36, 95);
+        ctx.fillStyle = '#0047AB'; ctx.font = 'bold 54px sans-serif'; ctx.fillText('KERO PARAGUAY', 40, 130);
       }
 
-      ctx.fillStyle = '#0047AB'; ctx.fillRect(W - 360, 32, 324, 44);
-      ctx.fillStyle = '#FFFFFF'; ctx.font = 'bold 20px sans-serif'; ctx.textAlign = 'center';
-      ctx.fillText('PRESUPUESTO N° ' + codigoPres, W - 198, 61);
+      ctx.fillStyle = '#0047AB'; ctx.fillRect(W - 375, 42, 335, 50);
+      ctx.fillStyle = '#FFFFFF'; ctx.font = 'bold 21px sans-serif'; ctx.textAlign = 'center';
+      ctx.fillText('PRESUPUESTO N° ' + codigoPres, W - 207, 74);
 
-      ctx.fillStyle = '#4B5563'; ctx.font = '19px sans-serif'; ctx.textAlign = 'right';
-      ctx.fillText('Fecha: ' + fechaTexto, W - 36, 105);
-      ctx.fillText('Hernandarias, Alto Paraná', W - 36, 134);
+      ctx.fillStyle = '#374151'; ctx.font = '21px sans-serif'; ctx.textAlign = 'right';
+      ctx.fillText('Fecha: ' + fechaTexto, W - 40, 128);
+      ctx.fillText('Hernandarias, Alto Paraná', W - 40, 160);
+      ctx.fillText('WhatsApp: 0991 404 000', W - 40, 192);
 
-      ctx.fillStyle = '#F97316'; ctx.fillRect(10, 174, W - 20, 8);
-      ctx.fillStyle = '#EFF6FF'; ctx.fillRect(10, 182, W - 20, 54);
-      ctx.fillStyle = '#1E3A8A'; ctx.font = 'bold 20px sans-serif';
-      ctx.textAlign = 'left'; ctx.fillText('Cliente: ' + cli, 36, 216);
-      ctx.textAlign = 'right'; ctx.fillText('Condición: Contado', W - 36, 216);
+      ctx.fillStyle = '#F97316'; ctx.fillRect(12, 252, W - 24, 10);
+      ctx.fillStyle = '#EFF6FF'; ctx.fillRect(12, 262, W - 24, 68);
+      ctx.fillStyle = '#1E3A8A'; ctx.font = 'bold 23px sans-serif';
+      ctx.textAlign = 'left'; ctx.fillText('Cliente: ' + cli, 40, 304);
+      ctx.textAlign = 'right'; ctx.fillText('Condición: Contado', W - 40, 304);
 
-      let y = 248;
-      ctx.fillStyle = '#0047AB'; ctx.fillRect(34, y, W - 68, 46);
-      ctx.fillStyle = '#FFFFFF'; ctx.font = 'bold 19px sans-serif';
-      ctx.textAlign = 'left'; ctx.fillText('CANT.', 52, y + 30); ctx.fillText('DESCRIPCIÓN', 145, y + 30);
-      ctx.textAlign = 'right'; ctx.fillText('SUBTOTAL', W - 52, y + 30);
+      let y = 352;
+      ctx.fillStyle = '#0047AB'; ctx.fillRect(38, y, W - 76, 54);
+      ctx.fillStyle = '#FFFFFF'; ctx.font = 'bold 21px sans-serif';
+      ctx.textAlign = 'left'; ctx.fillText('CANT.', 58, y + 35); ctx.fillText('DESCRIPCIÓN DEL PRODUCTO', 155, y + 35);
+      ctx.textAlign = 'right'; ctx.fillText('SUBTOTAL', W - 58, y + 35);
 
-      y += 46;
+      y += 54;
       filas.forEach(function(f, idx) {
-        ctx.fillStyle = idx % 2 === 0 ? '#FFFFFF' : '#F9FAFB'; ctx.fillRect(34, y, W - 68, 56);
-        ctx.strokeStyle = '#E5E7EB'; ctx.lineWidth = 1; ctx.strokeRect(34, y, W - 68, 56);
-        ctx.fillStyle = '#111827'; ctx.font = 'bold 20px sans-serif'; ctx.textAlign = 'left'; ctx.fillText(f.cant, 58, y + 36);
-        ctx.font = '20px sans-serif'; ctx.fillText(f.desc.length > 42 ? f.desc.substring(0, 40) + '...' : f.desc, 145, y + 36);
-        ctx.font = 'bold 20px sans-serif'; ctx.textAlign = 'right'; ctx.fillText(f.sub, W - 52, y + 36);
-        y += 56;
+        ctx.fillStyle = idx % 2 === 0 ? '#FFFFFF' : '#F9FAFB'; ctx.fillRect(38, y, W - 76, 62);
+        ctx.strokeStyle = '#E5E7EB'; ctx.lineWidth = 1.5; ctx.strokeRect(38, y, W - 76, 62);
+        ctx.fillStyle = '#111827'; ctx.font = 'bold 22px sans-serif'; ctx.textAlign = 'left'; ctx.fillText(f.cant, 64, y + 40);
+        ctx.font = '22px sans-serif'; ctx.fillText(f.desc.length > 42 ? f.desc.substring(0, 40) + '...' : f.desc, 155, y + 40);
+        ctx.font = 'bold 22px sans-serif'; ctx.textAlign = 'right'; ctx.fillText(f.sub, W - 58, y + 40);
+        y += 62;
       });
 
-      y += 16;
-      ctx.fillStyle = '#FFF7ED'; ctx.fillRect(34, y, W - 68, 70);
-      ctx.strokeStyle = '#F97316'; ctx.lineWidth = 3; ctx.strokeRect(34, y, W - 68, 70);
-      ctx.fillStyle = '#9A3412'; ctx.font = 'bold 21px sans-serif'; ctx.textAlign = 'left'; ctx.fillText('TOTAL CONTADO (IVA INCL.)', 54, y + 43);
-      ctx.fillStyle = '#0047AB'; ctx.font = 'bold 34px sans-serif'; ctx.textAlign = 'right'; ctx.fillText(formatoGs(totalGeneral), W - 54, y + 46);
+      const yTotal = Math.max(y + 30, H - 300);
+      ctx.fillStyle = '#FFF7ED'; ctx.fillRect(38, yTotal, W - 76, 84);
+      ctx.strokeStyle = '#F97316'; ctx.lineWidth = 4; ctx.strokeRect(38, yTotal, W - 76, 84);
+      ctx.fillStyle = '#9A3412'; ctx.font = 'bold 24px sans-serif'; ctx.textAlign = 'left'; ctx.fillText('TOTAL CONTADO (IVA INCL.)', 60, yTotal + 51);
+      ctx.fillStyle = '#0047AB'; ctx.font = 'bold 40px sans-serif'; ctx.textAlign = 'right'; ctx.fillText(formatoGs(totalGeneral), W - 60, yTotal + 55);
 
-      y += 90;
-      ctx.fillStyle = '#4B5563'; ctx.font = '17px sans-serif'; ctx.textAlign = 'left';
-      ctx.fillText('• Factura Electrónica SIFEN / DNIT incluida al instante.', 36, y);
-      ctx.fillText('• Pagos: QR Bancard / SIPAP o Tarjeta Crédito/Débito (hasta 12 cuotas).', 36, y + 27);
-      ctx.fillText('• WhatsApp: 0991 404 000 · Envíos a todo Paraguay · Validez: 48 hs.', 36, y + 54);
+      const yPie = yTotal + 125;
+      ctx.fillStyle = '#374151'; ctx.font = '19px sans-serif'; ctx.textAlign = 'left';
+      ctx.fillText('• Factura Electrónica SIFEN / DNIT incluida al instante.', 40, yPie);
+      ctx.fillText('• Medios de pago: QR Bancard / SIPAP o Tarjeta Crédito/Débito (hasta 12 cuotas).', 40, yPie + 32);
+      ctx.fillText('• Entregas en Hernandarias y envíos rápidos a todo Paraguay · Validez: 48 hs.', 40, yPie + 64);
       return canvas;
     }
     function guardarYCompartir() {
@@ -334,7 +335,11 @@
       add(xr + 'trailer\n<< /Size 6 /Root 1 0 R >>\nstartxref\n' + xrefPos + '\n%%EOF');
 
       const blob = new Blob(chunks, { type: 'application/pdf' });
-      const nombre = codigoPres + '-Kero.pdf';
+      const cliRaw = document.getElementById('clienteNombre').value.trim() || 'Cliente';
+      const cliLimpio = cliRaw.replace(/[^a-zA-Z0-9áéíóúÁÉÍÓÚñÑ ]/g, '').replace(/\s+/g, '-');
+      const fechaGuion = fechaTexto.replace(/\//g, '-');
+      const nombre = 'Presupuesto-' + cliLimpio + '-' + fechaGuion + '.pdf';
+
       const link = document.createElement('a');
       link.href = URL.createObjectURL(blob);
       link.download = nombre;
@@ -342,7 +347,7 @@
 
       const file = new File([blob], nombre, { type: 'application/pdf' });
       if (navigator.canShare && navigator.canShare({ files: [file] })) {
-        navigator.share({ files: [file], title: 'Presupuesto ' + codigoPres }).catch(function() {});
+        navigator.share({ files: [file], title: 'Presupuesto ' + cliRaw + ' - Kero Paraguay' }).catch(function() {});
       }
     }
 
